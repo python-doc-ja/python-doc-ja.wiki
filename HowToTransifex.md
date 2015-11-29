@@ -2,7 +2,7 @@
 
 ### ブラウザ上で作業する ###
 
-[python-33-ja](https://www.transifex.com/projects/p/python-33-ja/language/ja/) を開いて、翻訳したいファイルを探します。ファイル名は、URLのパスの / が -- に置換されたものになります。
+[python-34-ja](https://www.transifex.com/projects/p/python-34-ja/language/ja/) を開いて、翻訳したいファイルを探します。ファイル名は、URLのパスの / が -- に置換されたものになります。
 
 翻訳したいファイル名をクリックするとダイアログが出るので、 **翻訳する** というボタンを押すと、翻訳画面に移動できます。
 
@@ -22,14 +22,14 @@
 
 自分の使い慣れたエディタで作業することもできます。
 
-[Release '3.3' / Japanese](https://www.transifex.com/projects/p/python-doc-ja/r/33/l/ja/)から翻訳したいファイルを選び、 **Download for translation** のリンクを押します。
+[Release '3.4' / Japanese](https://www.transifex.com/projects/p/python-doc-ja/r/34/l/ja/)から翻訳したいファイルを選び、 **Download for translation** のリンクを押します。
 po ファイルという形式のテキストファイルで、原文の断片とそれに対応する訳文の断片が交互に並びます。
 msgid で始まる行に原文があるので、それに対応する訳文を msgstr で始まる部分に書いていきます。
 Emacs の po-mode のように po ファイル専用の編集ツールもあります。
 
 詳しくは [Wikipedia:gettext](http://ja.wikipedia.org/wiki/Gettext#.E7.BF.BB.E8.A8.B3.E8.80.85) などを参照してください。
 
-翻訳が進んだら再度 [Release '3.3' / Japanese](https://www.transifex.com/projects/p/python-doc-ja/r/33/l/ja/)から翻訳したファイルを選び、 **Upload file** リンクでファイルをアップロードします。
+翻訳が進んだら再度 [Release '3.4' / Japanese](https://www.transifex.com/projects/p/python-doc-ja/r/34/l/ja/)から翻訳したファイルを選び、 **Upload file** リンクでファイルをアップロードします。
 
 翻訳作業を開始してから48時間の間、翻訳対象のファイルをロックして占有できます。
 ロックが掛かっている間は他の人はそのファイルに対して翻訳作業は行えません。
