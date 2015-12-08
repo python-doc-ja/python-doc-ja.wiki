@@ -1,3 +1,6 @@
+**これは rst ファイルを直接翻訳するときのルールです。**
+Transifex を利用した翻訳は [翻訳手順](https://github.com/python-doc-ja/python-doc-ja/wiki/HowToTransifex) を参照してください。
+
 # 翻訳時のルール #
 
 ## 体裁 ##

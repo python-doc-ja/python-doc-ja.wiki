@@ -55,7 +55,7 @@ $ sphinx-intl --transifex-project-name=python-34-ja update-txconfig-resources
 ### transifex への push ###
 
 作成したリソースをアップロードします。
-本来、存在しないリソースをアップロードすると自動で生成されるはずなのですが、 transifex-client 0.10 にはバグがあるので、次のバージョンがリリースされるまでは github から最新版をインストールして使ってください。
+transifex-client の以前のバージョンにはバグがあったので、0.11 以降を使ってください。
 
 ```
 $ tx push -s
