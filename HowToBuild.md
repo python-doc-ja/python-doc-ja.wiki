@@ -9,12 +9,11 @@ Python 3 を使うときは github の `transifex-client>=0.11b3` か `https://g
 
 ## チェックアウト ##
 
-Python 3 の翻訳は BitBucket 上で管理しています。
+Python 3.5 の翻訳環境は Github 上で管理しています。
 
 ```
-$ hg clone ssh://hg@bitbucket.org/pydocja/cpython-ja
-$ cd cpython-ja
-$ hg up -r 3.4
+$ git clone https://github.com/python-doc-ja/cpython-doc-intl
+$ git checkout intl-3.5
 ```
 
 終わったら、 Doc ディレクトリ内に用意した requirements.txt を使って必要なツールをインストールします。
@@ -26,10 +25,9 @@ $ pip install -r requirements.txt
 
 ## ビルド ##
 
-po ファイルを mo にコンパイルしてから、欲しい出力をビルドします。
+Sphinx が自動的に po ファイルを mo にコンパイルしてくれます。 (gettext 系のツールが必要)
 
 ```
-$ sphinx-intl build
 $ make html
 ```
 
@@ -52,11 +50,4 @@ password = <パスワード>
 
 ```
 $ tx pull -l ja
-```
-
-hg にコミットして bitbucket に push します。
-
-```
-$ hg add locale/ja
-$ hg commit locale/ja
 ```
