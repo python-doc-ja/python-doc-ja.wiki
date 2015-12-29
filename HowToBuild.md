@@ -3,9 +3,8 @@
 
 pip install ができる環境を用意してください。
 
-ほとんどのツールセットは Python 3 に対応していますが、 trainsifex-client がまだ Python 3 に対応していないので、 Python 2 で virtualenv を作ることをお勧めします。
+Python 3.5 の翻訳に使うツールはすべて Python 3 に対応していますが、 Python 2.7 では mercurial を使っているのでそれだけ Python 2 に依存しています。
 
-Python 3 を使うときは github の `transifex-client>=0.11b3` か `https://github.com/transifex/transifex-client/archive/master.zip#egg=transifex-client` を使います。 (`>` や `#` があるので bash などではシングルクォートで囲ってください).
 
 ## チェックアウト ##
 
