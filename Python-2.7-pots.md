@@ -1,3 +1,4 @@
+```
 about.rst
 bugs.rst
 c-api/abstract.rst
@@ -215,3 +216,4 @@ whatsnew/2.5.rst
 whatsnew/2.6.rst
 whatsnew/2.7.rst
 whatsnew/index.rst
+```
