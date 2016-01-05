@@ -1,6 +1,4 @@
-
-
-# TeX ディストリビューションについて #
+# TeX ディストリビューションについて
 
 以下では Sphinx で LaTeX を利用して PDF を作成するために必要な TeX 環境について説明します。
 
@@ -33,15 +31,15 @@ PDF を出力するために dvipdfmx というツールも必要です。
 しかし、TeXLive 2010 から日本語 TeX がディストリビューションに取り込まれ、
 デフォルトで日本語が利用できる TeX ディストリビューションがあらわれてきました。
 
-# Windows では W32TeX という日本語 TeX ディストリビューションが古くからあるようです。
+Windows では W32TeX という日本語 TeX ディストリビューションが古くからあるようです。
 
 少なくとも、以下の TeX ディトリビューションが Sphinx の日本語 PDF のビルドに利用できます。
 
-  * TeXLive 2010 以降 (ディストリビューションに含まれる)
-  * W32TeX (ディストリビューションに含まれる、Windows のみ)
-  * pTeXLive2009 (日本語パッチ)
-  * pTeXLive2008 (日本語パッチ)
-  * pteTeX3 (日本語パッチ)
+* TeXLive 2010 以降 (ディストリビューションに含まれる)
+* W32TeX (ディストリビューションに含まれる、Windows のみ)
+* pTeXLive2009 (日本語パッチ)
+* pTeXLive2008 (日本語パッチ)
+* pteTeX3 (日本語パッチ)
 
 代表的な Linux ディストリビューションは標準で
 以下のような日本語 TeX パッケージを提供しているようです(最新の状況を反映していないかもしれません)
@@ -72,7 +70,7 @@ UTF-8 対応のチェックは
 ```
 のように utf8 がふくまれていれば ok でしょう。
 
-# 各 OS での TeX 環境のインストール #
+## 各 OS での TeX 環境のインストール
 
 OS 依存が少ないインストール法としては、
 最新の TeXLive をインストールするという手があります。
@@ -80,7 +78,7 @@ OS 依存が少ないインストール法としては、
 しかし、OS 毎に絞った話題を扱うことで、より便利に簡単なインストールができる場合があるため、
 以下では、各 OS 特有の話題に絞ってより便利なインストール方法を紹介します。
 
-## Linux/BSD ##
+### Linux/BSD
 
 多くの Linux ディストリビューションや BSD のパッケージングシステムでの
 日本語 TeX 環境サポートは十分なものとはいえないようです。
@@ -101,7 +99,7 @@ Vine Linux が Linux ディストリビューションの中では優れてい�
 
 の二つのパッケージを導入すれば Sphinx の LaTeX での PDF ビルドに必要な最低限の環境が得られます。
 
-## Mac OS X ##
+### Mac OS X
 
 最も手軽なのは
 [JIS X0212 for pTeX](http://www2.kumagaku.ac.jp/teacher/herogw/)
@@ -114,19 +112,19 @@ TeX 環境の更新に [tlptexliveリポジトリ - ptexlive Wiki -](http://tuti
 
 また、以下のパッケージシステムには TeXLive パッケージが含まれています。
 
-  * MacPorts
-  * Fink
-  * Mac OS X WorkShop
+* MacPorts
+* Fink
+* Mac OS X WorkShop
 
 ただし、Mac のパッケージシステムの多くはバイナリインストールできないので、
 ビルドに手間がかかります。
 
-# 実際パッケージシステムの homebrew は MacTeX の利用を推奨しているようです。
+実際パッケージシステムの homebrew は MacTeX の利用を推奨しているようです。
 
 Mac OS X WorkShop はバイナリインストールできますが、
 現在 Lion 版がリリースされていないといった問題があります。
 
-## Windows ##
+### Windows
 
 Windows では [W32TeX](http://w32tex.org/index-ja.html:) を利用するのがいいでしょう。
 
@@ -134,7 +132,7 @@ Windows では [W32TeX](http://w32tex.org/index-ja.html:) を利用するのが�
 [TeXインストーラ 3](http://www.math.sci.hokudai.ac.jp/~abenori/soft/abtexinst.html)
 が便利です。
 
-# Sphinx 本体の日本語向けの修正 #
+## Sphinx 本体の日本語向けの修正
 
 LaTeX ではクラスファイルと呼ばれるファイルを利用することで、
 文書の用途に応じてレイアウトなどを変更できます。
@@ -158,11 +156,9 @@ howto, manual は Sphinx 独自のクラスファイルで、
 上記設定を行うことで、howto, manual がそれぞれ jsarticle, jsbook を
 拡張したクラスファイルとして利用されます。
 
-# もちろん jarticle や jreport も利用できますが (jbook は動作しません)
+もちろん jarticle や jreport も利用できますが (jbook は動作しません)
 
-# js クラスの方が細かい修正が加えられているので、
-
-# 特に理由が無い場合、js クラスを利用するのがいいでしょう。
+js クラスの方が細かい修正が加えられているので、特に理由が無い場合、js クラスを利用するのがいいでしょう。
 
 ただ、Sphinx 1.1 以前ではこれらのクラスファイルでのマクロの定義が
 Sphinx のクラス、スタイルファイルと競合するため一部うまく表示されません。
@@ -192,11 +188,11 @@ https://bitbucket.org/birkenfeld/sphinx/pull-request/33 を参照して下さい
 \fi
 ```
 
-# フォントの設定 #
+## フォントの設定
 以下は LaTeX のフォントを変更する設定など、単純なビルドとは関係ない内容なので
 興味の無い方は読み飛ばして構いません。
 
-## 欧文フォント ##
+### 欧文フォント
 
 たとえば、TeX ではこのようなフォントが使えるようです。
 [The LaTeX Font Catalogue – Front Page](http://www.tug.dk/FontCatalogue/)
@@ -213,7 +209,7 @@ latex_elements = {
 
 TeX ディストリビューションにフォントパッケージが含まれていない場合は別途インストールが必要です。
 
-## 和文フォント ##
+### 和文フォント
 PDF だけに限定すれば、dvipdfmx の設定によって埋め込むフォントを決めるのが一般的だと思います。
 
 例えば、フォントを埋め込まない（環境によってフォントが変わります、ファイルサイズも若干小さくなる）場合は、
@@ -258,7 +254,7 @@ ipam.ttf, ipag.ttf の名前でシンボリックリンクをはっておき、
 $TEXMFLOCAL は TeX ディストリビューション等環境に依存して変わります。
 例えば TeXLive 2010 では /usr/local/texlive/2010/texmf-local など。
 
-# 参考情報 #
+## 参考情報
 
   * [アスキー日本語TeX（pTeX）](http://ascii.asciimw.jp/pb/ptex/)
 
