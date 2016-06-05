@@ -28,6 +28,13 @@ $ make gettext
 $ tx push -s
 ```
 
+pot も git 管理しているので push しておきます。
+
+```
+$ git commit locale/pot
+$ git push intl intl-3.5
+```
+
 ## 新バージョン対応 ##
 
 Python の新しいバージョン (執筆時点では次は 3.4) が出た時に行う手順です。
