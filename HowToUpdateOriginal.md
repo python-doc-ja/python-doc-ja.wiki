@@ -11,6 +11,16 @@ $ hg merge
 $ hg commit
 ```
 
+Python 3.5 の場合 (origin=github.com/python/cpython, intl=github.com/python-doc-ja/python-doc-intl):
+
+```
+$ git checkout 3.5
+$ git pull origin 3.5
+$ git checkout intl-3.5 
+$ git merge 3.5
+$ git push intl intl-3.5
+```
+
 pot を作り直して、 transifex に push します。
 
 ```
