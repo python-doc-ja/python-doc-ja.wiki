@@ -29,7 +29,7 @@ Emacs の po-mode のように po ファイル専用の編集ツールもあり�
 
 詳しくは [Wikipedia:gettext](http://ja.wikipedia.org/wiki/Gettext#.E7.BF.BB.E8.A8.B3.E8.80.85) などを参照してください。
 
-翻訳が進んだら再度 [python-34-ja > Japanese](https://www.transifex.com/python-doc-ja/python-34-ja/language/ja/)から翻訳したファイルを選び、 **ファイルをアップロード** リンクでファイルをアップロードします。
+翻訳が進んだら再度 [python-35 > Japanese](https://www.transifex.com/python-doc/python-35/language/ja/)から翻訳したファイルを選び、 **ファイルをアップロード** リンクでファイルをアップロードします。
 
 ## 翻訳の形式について ##
 
