@@ -11,3 +11,4 @@
   - [プロジェクトの管理](https://github.com/python-doc-ja/python-doc-ja/wiki/ProjectManagement)
   - [原文の更新](https://github.com/python-doc-ja/python-doc-ja/wiki/HowToUpdateOriginal)
   - [rst ファイルを直接翻訳する際のルール](https://github.com/python-doc-ja/python-doc-ja/wiki/TranslationRules)
+  - [継続的デリバリーの仕組み](https://github.com/python-doc-ja/python-doc-ja/wiki/ContinuousDelivery)
