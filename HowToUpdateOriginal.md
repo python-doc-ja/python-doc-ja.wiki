@@ -79,6 +79,7 @@ transifex-client の以前のバージョンにはバグがあったので、0.1
 ```
 $ cd Doc
 $ make gettext
+$ cd locale
 $ tx push -s
 ```
 
