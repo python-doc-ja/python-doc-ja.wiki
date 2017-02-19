@@ -82,6 +82,13 @@ $ make gettext
 $ cd locale
 $ tx push -s
 ```
+作り直した pot ファイルは py36-locale レポジトリに上げておきます。
+
+```
+$ git add pot
+$ git commit -m 'Update pot'
+$ git push
+```
 
 ## 新バージョン対応
 
