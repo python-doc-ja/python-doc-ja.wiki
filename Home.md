@@ -3,6 +3,7 @@
 * 翻訳者向け
   - [翻訳手順](https://github.com/python-doc-ja/python-doc-ja/wiki/HowToTransifex)
   - [Q&A](./QandA)
+  - [翻訳例](./翻訳例)
 * ビルド方法
   - [ソースコードからのビルド](https://github.com/python-doc-ja/python-doc-ja/wiki/HowToBuild)
   - [LaTeX を利用した PDF のビルド](https://github.com/python-doc-ja/python-doc-ja/wiki/LateXBuild)
