@@ -34,6 +34,7 @@ $ git checkout intl-3.6
 
 ```
 $ pip install sphinx
+$ pip install blurb
 $ pip install transifex-client
 ```
 
