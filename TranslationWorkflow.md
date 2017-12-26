@@ -31,8 +31,8 @@ https://github.com/python/cpython を fork した https://github.com/python-doc-
 2. 仮想環境を作成し、依存関係をインストール
 3. cpython レポジトリの 3.6 ブランチを pull
 4. カタログテンプレートを生成
-5. 生成したカタログテンプレートを Transifex にアップロード
-6. 生成したカタログテンプレートを cpython-doc-catalog レポジトリに push
+5. 生成したカタログテンプレートを Transifex の Python 3.6 プロジェクトにアップロード
+6. 生成したカタログテンプレートを cpython-doc-catalog レポジトリの catalog-3.6 ブランチに push
 
 ### 実行頻度
 
@@ -53,8 +53,8 @@ https://github.com/python/cpython を fork した https://github.com/python-doc-
 
 1. python-docs-ja レポジトリの 3.6 ブランチを clone
 2. 仮想環境を作成し、依存関係をインストール
-3. Transifex からカタログをダウンロード
-4. カタログを python-docs-ja レポジトリに push
+3. Transifex の Python 3.6 プロジェクトからカタログをダウンロード
+4. カタログを python-docs-ja レポジトリの 3.6 ブランチに push
 
 ### 実行頻度
 
