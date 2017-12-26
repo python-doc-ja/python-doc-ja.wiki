@@ -18,6 +18,9 @@ https://github.com/python/cpython を fork した https://github.com/python-doc-
 * cpython-doc-catalog レポジトリ
   * catalog-2.7 ブランチ
   * catalog-3.6 ブランチ
+* cpython レポジトリ
+  * 2.7 ブランチ
+  * 3.6 ブランチ
 
 ### 運用手順
 
@@ -26,9 +29,10 @@ https://github.com/python/cpython を fork した https://github.com/python-doc-
 
 1. cpython-doc-catalog レポジトリの catalog-3.6 ブランチを clone
 2. 仮想環境を作成し、依存関係をインストール
-3. カタログテンプレートを生成
-4. 生成したカタログテンプレートを Transifex にアップロード
-5. 生成したカタログテンプレートを cpython-doc-catalog レポジトリに push
+3. cpython レポジトリの 3.6 ブランチを pull
+4. カタログテンプレートを生成
+5. 生成したカタログテンプレートを Transifex にアップロード
+6. 生成したカタログテンプレートを cpython-doc-catalog レポジトリに push
 
 ### 実行頻度
 
