@@ -1,4 +1,4 @@
-# (DRAFT) 翻訳のワークフロー
+# 翻訳のワークフロー
 
 この文書では PEP 545 の accept に伴う新ワークフローの設計・運用について記述する。
 
@@ -36,7 +36,7 @@ https://github.com/python/cpython を fork した https://github.com/python-doc-
 
 ### 実行頻度
 
-週に1回
+1日に1回
 
 ## カタログの更新と反映
 
@@ -58,4 +58,4 @@ https://github.com/python/cpython を fork した https://github.com/python-doc-
 
 ### 実行頻度
 
-6時間に1回（日に4回）
+6時間に1回（1日に4回）
