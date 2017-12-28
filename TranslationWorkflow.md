@@ -15,12 +15,12 @@
 
 https://github.com/python/cpython を fork した https://github.com/python-doc-ja/cpython-doc-catalog レポジトリで管理する。
 
-* cpython-doc-catalog レポジトリ
-  * catalog-2.7 ブランチ
-  * catalog-3.6 ブランチ
 * cpython レポジトリ
   * 2.7 ブランチ
   * 3.6 ブランチ
+* cpython-doc-catalog レポジトリ
+  * catalog-2.7 ブランチ (2.7 ブランチから分岐したブランチ)
+  * catalog-3.6 ブランチ (3.6 ブランチから分岐したブランチ)
 
 ### 運用手順
 
