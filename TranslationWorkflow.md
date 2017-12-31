@@ -63,7 +63,6 @@ Doc/ # python-doc-catalog を clone
   `- locales/
        `- .tx/config
        `- ja/LC_MESSAGES/ # python-docs-ja を clone
-       `- pot/
 ```
 
 ### 運用手順
