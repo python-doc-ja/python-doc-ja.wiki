@@ -22,6 +22,15 @@ https://github.com/python/cpython を fork した https://github.com/python-doc-
   * catalog-2.7 ブランチ (2.7 ブランチから分岐したブランチ)
   * catalog-3.6 ブランチ (3.6 ブランチから分岐したブランチ)
 
+### ディレクトリ構成
+
+```
+Doc/
+  `- locales/
+       `- .tx/config # transifex-client のプロジェクト設定ファイル
+       `- pot/       # カタログテンプレートのディレクトリ
+```
+
 ### 運用手順
 
 次の手順の CI ビルドを定期的に実行する。
@@ -47,14 +56,24 @@ https://github.com/python/cpython を fork した https://github.com/python-doc-
   * 2.7 ブランチ
   * 3.6 ブランチ
 
+### ディレクトリ構成
+
+```
+Doc/ # python-doc-catalog を clone
+  `- locales/
+       `- .tx/config
+       `- ja/LC_MESSAGES/ # python-docs-ja を clone
+       `- pot/
+```
+
 ### 運用手順
 
 次の手順の CI ビルドを定期的に実行する。
 （ここでは Python 3.6 を例に取る。）
 
-1. python-docs-ja レポジトリの 3.6 ブランチを clone
+1. python-doc-catalog レポジトリの catalog-3.6 ブランチを clone
+1. python-docs-ja レポジトリの 3.6 ブランチを Doc/locales/ja/LC_MESSAGES に clone
 1. 仮想環境を作成し、依存関係をインストール
-1. Transifex の設定ファイルを作成
 1. Transifex の Python 3.6 プロジェクトからカタログをダウンロード
 1. カタログを python-docs-ja レポジトリの 3.6 ブランチに push
 
