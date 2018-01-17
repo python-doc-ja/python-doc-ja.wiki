@@ -11,6 +11,17 @@
 
 翻訳サービスは引き続き Transifex を利用する。
 
+## ワークフロー概要
+
+以下の順番で1日1回の頻度で実行する。
+日次実行の仕組みは Travis CI の [cron job](https://docs.travis-ci.com/user/cron-jobs/) 機能を利用する。
+(Circle CI も検討したが、1500h/month のビルド時間の制限に収まらなかったため断念した。)
+
+1. カタログの更新と反映
+1. カタログテンプレートの生成、 Transifex へのアップロード、履歴管理
+
+この順序にした理由は、カタログテンプレートのアップロードで翻訳率が下がる可能性があるため。
+
 ## カタログテンプレートの生成、 Transifex へのアップロード、履歴管理
 
 https://github.com/python/cpython を fork した https://github.com/python-doc-ja/cpython-doc-catalog レポジトリで管理する。
@@ -25,7 +36,7 @@ https://github.com/python/cpython を fork した https://github.com/python-doc-
 ### ディレクトリ構成
 
 ```
-Doc/
+Doc/ # python-doc-catalog を clone
   `- locales/
        `- .tx/config # transifex-client のプロジェクト設定ファイル
        `- pot/       # カタログテンプレートのディレクトリ
@@ -78,4 +89,4 @@ Doc/ # python-doc-catalog を clone
 
 ### 実行頻度
 
-6時間に1回（1日に4回）
+1日に1回
