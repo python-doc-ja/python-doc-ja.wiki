@@ -36,10 +36,11 @@ https://github.com/python/cpython を fork した https://github.com/python-doc-
 ### ディレクトリ構成
 
 ```
-Doc/ # python-doc-catalog を clone
-  `- locales/
-       `- .tx/config # transifex-client のプロジェクト設定ファイル
-       `- pot/       # カタログテンプレートのディレクトリ
+python-doc-catalog # python-doc-catalog を clone
+  `- Doc/
+       `- locales/
+            `- .tx/config # transifex-client のプロジェクト設定ファイル
+            `- pot/       # カタログテンプレートのディレクトリ
 ```
 
 ### 運用手順
@@ -70,10 +71,14 @@ Doc/ # python-doc-catalog を clone
 ### ディレクトリ構成
 
 ```
-Doc/ # python-doc-catalog を clone
-  `- locales/
-       `- .tx/config
-       `- ja/LC_MESSAGES/ # python-docs-ja を clone
+python-doc-catalog # python-doc-catalog を clone
+  `- Doc/
+       `- locales/
+            `- .tx/config
+            `- ja/LC_MESSAGES/ # python-docs-ja への symlink
+python-docs-ja # python-docs-ja を clone
+  `- about.po
+     ...
 ```
 
 ### 運用手順
