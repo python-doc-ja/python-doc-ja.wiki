@@ -29,6 +29,8 @@ travis encrypt-file secrets.tar -r python/python-docs-ja
 mv secrets.tar.enc .../python-docs-ja/
 ```
 
+secrets.tar.enc を commit して準備は完了。
+
 `travis encrypt-file` コマンドの出力に復号用のコマンドが含まれているので、`.travis.yml` の手順に含めておく。
 
 ## ワークフロー概要
