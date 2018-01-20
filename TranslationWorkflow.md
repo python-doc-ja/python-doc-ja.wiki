@@ -10,6 +10,26 @@
 * カタログ (.po ファイル) の翻訳サービスからの取得と [python-docs-ja](https://github.com/python/python-docs-ja) への push
 
 翻訳サービスは引き続き Transifex を利用する。
+CI サービスは Travis CI を利用する。
+
+### 秘密鍵の取り扱い
+
+GitHub への push は ssh 経由で [Deploy key](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys) の仕組みを利用する。
+(Travis CI で GitHub の Private Access Token がログに表示されてしまったことがあるため。)
+そのため Deploy key 用の秘密鍵を CI のビルド環境へ送り込む必要がある。
+
+Transifex プロジェクトへの pull/push では API Token を設定した .transifexrc ファイルを使用する。
+この .transifexrc ファイルは内容を知られること無く CI のビルド環境へ送り込む必要がある。
+
+これらの秘匿すべきファイルをビルド環境へ送り込むために、[travis encrypt-file](https://docs.travis-ci.com/user/encrypting-files/#Encrypting-multiple-files) コマンドを使用する。
+
+```bash
+tar -cf secrets.tar .transifexrc .ssh/python-docs-ja
+travis encrypt-file secrets.tar -r python/python-docs-ja
+mv secrets.tar.enc .../python-docs-ja/
+```
+
+`travis encrypt-file` コマンドの出力に復号用のコマンドが含まれているので、`.travis.yml` の手順に含めておく。
 
 ## ワークフロー概要
 
@@ -21,6 +41,42 @@
 1. カタログテンプレートの生成、 Transifex へのアップロード、履歴管理
 
 この順序にした理由は、カタログテンプレートのアップロードで翻訳率が下がる可能性があるため。
+
+## カタログの更新と反映
+
+カタログは https://github.com/python/python-docs-ja レポジトリで管理する。
+
+* python-docs-ja レポジトリ
+  * 2.7 ブランチ
+  * 3.6 ブランチ
+
+### ディレクトリ構成
+
+```
+cpython-doc-catalog # cpython-doc-catalog を clone
+  `- Doc/
+       `- locales/
+            `- .tx/config
+            `- ja/LC_MESSAGES/ # python-docs-ja への symlink
+python-docs-ja # python-docs-ja を clone
+  `- about.po
+     ...
+```
+
+### 運用手順
+
+次の手順の CI ビルドを定期的に実行する。
+（ここでは Python 3.6 を例に取る。）
+
+1. cpython-doc-catalog レポジトリの catalog-3.6 ブランチを clone
+1. python-docs-ja レポジトリの 3.6 ブランチを Doc/locales/ja/LC_MESSAGES に clone
+1. 仮想環境を作成し、依存関係をインストール
+1. Transifex の Python 3.6 プロジェクトからカタログをダウンロード
+1. カタログを python-docs-ja レポジトリの 3.6 ブランチに push
+
+### 実行頻度
+
+1日に1回
 
 ## カタログテンプレートの生成、 Transifex へのアップロード、履歴管理
 
@@ -36,7 +92,7 @@ https://github.com/python/cpython を fork した https://github.com/python-doc-
 ### ディレクトリ構成
 
 ```
-python-doc-catalog # python-doc-catalog を clone
+cpython-doc-catalog # cpython-doc-catalog を clone
   `- Doc/
        `- locales/
             `- .tx/config # transifex-client のプロジェクト設定ファイル
@@ -55,42 +111,6 @@ python-doc-catalog # python-doc-catalog を clone
 1. Transifex の設定ファイルを作成
 1. 生成したカタログテンプレートを Transifex の Python 3.6 プロジェクトにアップロード
 1. 生成したカタログテンプレートを cpython-doc-catalog レポジトリの catalog-3.6 ブランチに push
-
-### 実行頻度
-
-1日に1回
-
-## カタログの更新と反映
-
-カタログは https://github.com/python/python-docs-ja レポジトリで管理する。
-
-* python-docs-ja レポジトリ
-  * 2.7 ブランチ
-  * 3.6 ブランチ
-
-### ディレクトリ構成
-
-```
-python-doc-catalog # python-doc-catalog を clone
-  `- Doc/
-       `- locales/
-            `- .tx/config
-            `- ja/LC_MESSAGES/ # python-docs-ja への symlink
-python-docs-ja # python-docs-ja を clone
-  `- about.po
-     ...
-```
-
-### 運用手順
-
-次の手順の CI ビルドを定期的に実行する。
-（ここでは Python 3.6 を例に取る。）
-
-1. python-doc-catalog レポジトリの catalog-3.6 ブランチを clone
-1. python-docs-ja レポジトリの 3.6 ブランチを Doc/locales/ja/LC_MESSAGES に clone
-1. 仮想環境を作成し、依存関係をインストール
-1. Transifex の Python 3.6 プロジェクトからカタログをダウンロード
-1. カタログを python-docs-ja レポジトリの 3.6 ブランチに push
 
 ### 実行頻度
 
