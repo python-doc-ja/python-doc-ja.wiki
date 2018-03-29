@@ -9,7 +9,5 @@
   - [LaTeX を利用した PDF のビルド](https://github.com/python-doc-ja/python-doc-ja/wiki/LateXBuild)
   - [HTML Help のビルド](https://github.com/python-doc-ja/python-doc-ja/wiki/HTMLHelpBuild)
 * 管理者向け
-  - [プロジェクトの管理](https://github.com/python-doc-ja/python-doc-ja/wiki/ProjectManagement)
-  - [原文の更新](https://github.com/python-doc-ja/python-doc-ja/wiki/HowToUpdateOriginal)
+  - [[翻訳のワークフロー|TranslationWorkflow]]
   - [rst ファイルを直接翻訳する際のルール](https://github.com/python-doc-ja/python-doc-ja/wiki/TranslationRules)
-  - [継続的デリバリーの仕組み](https://github.com/python-doc-ja/python-doc-ja/wiki/ContinuousDelivery)
