@@ -73,27 +73,13 @@ $ git merge origin/3.6
 $ git push intl intl-3.6
 ```
 
-pot ファイルを作り直して Transifex に push します。
-transifex-client の以前のバージョンにはバグがあったので、0.11 以降を使ってください。
-
-```
-$ cd Doc
-$ make gettext
-$ cd locale
-$ tx push -s
-```
-作り直した pot ファイルは py36-locale レポジトリに上げておきます。
-
-```
-$ git add pot
-$ git commit -m 'Update pot'
-$ git push
-```
+(pot ファイルの作成は python-docs-ja に対する CI の責務となったため、ここでは作業の必要はありません。)
 
 ## 新バージョン対応
 
 Python の新しいバージョン (執筆時点では 3.6) が出た時に行う手順です。
 
+**TODO: Transifex プロジェクトの作成の説明を別ページに切り出す**
 ### Transifex にプロジェクトを作る
 
 2017年2月17日時点で、翻訳プロジェクトに様々な言語が登録されるようになっているため、プロジェクトの URL 設定は python-36 のような言語に依存しないプロジェクト名にしています。
