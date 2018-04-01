@@ -1,5 +1,7 @@
 **この手順は管理者が行うものです。**
 
+**この手順は cpython-doc-intl, py36-locale, py36 に対するものです。**
+
 Python 3.6 の翻訳を行う場合を例として解説します。
 どの手順もレポジトリの clone から始めますので、既存のローカルレポジトリを使って作業する場合は適宜読み替えてください。
 (例えば `git checkout -t rep1/hoge` を `git checkout hoge && git pull rep1 hoge` に読み替えるなど。)
