@@ -1,6 +1,73 @@
 # (draft) 新バージョン対応
 
 マイナーバージョンが上がった新バージョン (執筆時点では 3.7) が出たときに行う作業です。
+新バージョンがリリースされるときまでに、以下に書かれている作業が完了していることが望ましいです。
+新バージョンのブランチが切られたときからリリースされるまでの数カ月の間で作業をしましょう。
+
+(以下では 3.7 がリリースされた場面を例とします。)
+
+## 原文
+**TODO: TBW**
+
+### 原文のブランチ構成
+
+原文と翻訳テンプレートファイル (.pot ファイル) は [cpython](https://github.com/python/cpython) レポジトリを fork した
+[cpython-doc-catalog](https://github.com/python-doc-ja/cpython-doc-catalog) レポジトリで管理しています。
+翻訳ファイル (.po ファイル) は [python-docs-ja](https://github.com/python/python-docs-ja) で管理しています。
+ブランチ構成は次の通りです。
+
+* https://github.com/python/cpython.git # 本家のレポジトリ
+  * master # 最新の開発バージョン
+  * 3.7
+  * 3.6
+  * 2.7
+* https://github.com/python-doc-ja/cpython-doc-catalog.git # 原文と翻訳テンプレートファイルを管理するレポジトリ
+  * catalog-3.7 # cpython の 3.7 ブランチから分岐したブランチ
+  * catalog-3.6 # cpython の 3.6 ブランチから分岐したブランチ
+  * catalog-2.7 # cpython の 2.7 ブランチから分岐したブランチ
+* https://github.com/python/python-docs-ja.git # 翻訳ファイルを管理するレポジトリ
+  * 3.7
+  * 3.6
+  * 2.7
+
+開発中の Python の beta 版が出るタイミングで本家のレポジトリの master から新たにブランチが作られ、
+master ブランチは次のバージョンの開発に移ります。
+それを受けて cpython-doc-catalog レポジトリで catalog-3.7 ブランチを新たに作成します。
+
+### 原文の新バージョン対応
+
+cpython-doc-catalog レポジトリに新バージョンのブランチから分岐した catalog-3.7 ブランチを作ります。
+
+```
+$ git clone https://github.com/python-doc-ja/cpython-doc-catalog.git
+$ cd cpython-doc-catalog
+$ git remote add upstream https://github.com/python/cpython.git
+$ git fetch upstream
+$ git checkout -t upstream/3.7
+$ git checkout -b catalog-3.7
+
+Transifex に、最新より1つ古いバージョン (3.6) の Python 用のプロジェクト python-36 を新規作成します。
+詳細は下記を参照。
+
+python-docs-ja の 3.6 ブランチにある .travis.yml に含まれているバージョンを修正します。
+(2018/04/01時点で、修正すべき箇所は変数として抜き出され、グローバル変数としてまとめてあります。)
+
+```
+env:
+  global:
+    # branch name of python-docs-ja repository
+    - DOCS_BRANCH=3.6
+    # branch name of cpython repository
+    - CPYTHON_BRANCH=3.6
+    # branch name of cpython-doc-catalog repository
+    - CATALOG_BRANCH=catalog-3.6
+    # Transifex project name
+    - TRANSIFEX_PROJECT=python-36
+```
+
+```
+$ git checkout --orphan 3.7
+```
 
 ## Transifex
 
@@ -21,25 +88,18 @@ Transifex のプロジェクトが Python のマイナーバージョン (Python
 Transifex のプロジェクト URL と、それに対応する Python バージョンを括弧で括って表記します。
 
 ```
-# Python 3.8 の翻訳を開始する場合
-python    (3.7) -> python    (3.8)
-                -> python-37 (3.7) ※ 新規作成
-python-36 (3.6) -> python-36 (3.6)
+# Python 3.7 の翻訳を開始する場合
+python    (3.6) -> python    (3.7)
+                -> python-36 (3.6) ※ 新規作成
+python-35 (3.5) -> python-35 (3.5)
 python-27 (2.7) -> python-27 (2.7)
 ```
 
 ### Transifex の新バージョン対応
 
 最新だったバージョン用の Transifex プロジェクトを作成します。
-2017年2月17日時点で、翻訳プロジェクトに様々な言語が登録されるようになっているため、プロジェクトの URL 設定は python-37 のような言語に依存しないプロジェクト名にしています。
+2017/02/17時点で、翻訳プロジェクトに様々な言語が登録されるようになっているため、プロジェクトの URL 設定は python-37 のような言語に依存しないプロジェクト名にしています。
 細かい設定は他のプロジェクトの設定などを参考にしてください。
 
 python-doc-ja という組織でプロジェクトを作成後、翻訳メモリを共有するために、組織の管理画面で新しく作ったプロジェクトを翻訳メモリのグループに追加します。
 次に、プロジェクトの管理画面で翻訳メモリから自動で翻訳文を埋める設定をします。
-
-## 原文
-**TODO: TBW**
-
-### 原文のブランチ構成
-
-### 原文の新バージョン対応
