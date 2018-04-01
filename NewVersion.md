@@ -45,6 +45,7 @@ $ git remote add upstream https://github.com/python/cpython.git
 $ git fetch upstream
 $ git checkout -t upstream/3.7
 $ git checkout -b catalog-3.7
+```
 
 Transifex に、最新より1つ古いバージョン (3.6) の Python 用のプロジェクト python-36 を新規作成します。
 詳細は下記を参照。
