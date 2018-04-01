@@ -10,7 +10,7 @@ Python 3.6 の翻訳を行う場合を例として解説します。
 
 この解説で出てくるレポジトリとそのブランチの一覧です。
 
-* https://github.com/python/cpython.git # 本家のレポジトリの GitHub ミラー
+* https://github.com/python/cpython.git # 本家のレポジトリ
   * 3.6
   * 3.5
 * https://github.com/python-doc-ja/cpython-doc-intl.git # 翻訳プロジェクトのレポジトリ
