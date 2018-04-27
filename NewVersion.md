@@ -1,11 +1,10 @@
 # (draft) 新バージョン対応
 
-マイナーバージョンが上がった新バージョン (執筆時点では 3.7) が出たときに行う作業です。
+メジャーバージョンまたはマイナーバージョンが上がった新バージョン (執筆時点では 3.7) が出たときに行う作業です。
 新バージョンがリリースされるときまでに、以下に書かれている作業が完了していることが望ましいです。
 新バージョンのブランチが切られたときからリリースされるまでの数カ月の間で作業をしましょう。
 
-(以下では 3.7 がリリースされた場面を例とします。)
-
+(以下では 3.7 のリリースに伴う作業を例とします。それ以外のバージョンでは適宜読み替えてください。)
 
 ## 原文の準備
 
@@ -25,8 +24,9 @@
   * catalog-3.6 # cpython の 3.6 ブランチから分岐したブランチ
   * catalog-2.7 # cpython の 2.7 ブランチから分岐したブランチ
 
-開発中の Python の beta 版が出るタイミングで本家のレポジトリの master から新たにブランチが作られ、
+Python 3.7 の beta 版が出るタイミングで本家のレポジトリの master から新たに 3.7 ブランチが切られ、
 master ブランチは次のバージョンの開発に移ります。
+
 それを受けて cpython-doc-catalog レポジトリで catalog-3.7 ブランチを新たに作成します。
 
 ### 原文の新バージョン対応
@@ -41,6 +41,7 @@ $ git fetch upstream
 $ git checkout -t upstream/3.7
 $ git checkout -b catalog-3.7
 $ git commit --allow-empty -m 'Create branch catalog-3.7'
+$ git push --set-upstream origin/catalog-3.7
 ```
 
 ## 訳文の準備
@@ -55,9 +56,25 @@ $ git commit --allow-empty -m 'Create branch catalog-3.7'
   * 3.6
   * 2.7
 
+### 訳文の新バージョン対応
+
+新バージョンの訳文を管理するブランチを作成します。
+
+訳文の履歴の管理は Transifex の責務となるため、
+訳文のブランチは他のブランチと関係を持たない形で作成します。
+
+**TODO: コマンドの検証**
+
+```
+$ git checkout --orphan 3.7
+$ git reset --hard
+$ git commit --allow-empty -m 'Initial commit'
+```
+
 ### CI 設定の新バージョン対応
 
-python-docs-ja レポジトリのルートディレクトリにある `.travis.yml` ファイルから新バージョン用の `.travis.yml` を作成します。
+python-docs-ja レポジトリでは Travis CI の設定ファイルも管理しています。
+ルートディレクトリにある既存の `.travis.yml` ファイルをコピーし、新バージョン用の `.travis.yml` を作成します。
 
 2018/04/01 時点で、修正すべき箇所は変数として抜き出され、グローバル変数としてまとめてあり、次のように修正します。
 (TRANSIFEX_PROJECT の値を python にしているのに注意してください。)
@@ -75,8 +92,7 @@ env:
     - TRANSIFEX_PROJECT=python
 ```
 
-python-docs-ja の 3.6 ブランチにある .travis.yml に含まれているバージョンを修正します。
-2018/04/01時点で、修正すべき箇所は変数として抜き出され、グローバル変数としてまとめてあり、次のように修正します。
+python-docs-ja の 3.6 ブランチにある .travis.yml に含まれているバージョンを次のように修正します。
 
 ```
 env:
@@ -91,16 +107,6 @@ env:
     - TRANSIFEX_PROJECT=python-36
 ```
 
-### 訳文の新バージョン対応
-
-新バージョンの訳文を管理するブランチを作成します。
-
-訳文の履歴の管理は Transifex の責務となるため、
-訳文のブランチは他のブランチと関係を持たない形で作成します。
-
-```
-$ git checkout --orphan 3.7
-```
 ## Transifex の準備
 
 訳文を管理するサービスは Transifex を使っています。
@@ -109,10 +115,10 @@ Transifex のプロジェクトが Python のマイナーバージョン (Python
 
 ### Transifex のプロジェクト構成
 
-* Python
+* プロジェクト名：Python
   * 最新の Python ドキュメントの翻訳管理
   * 最新バージョンは常にこのプロジェクト
-* Python-xy
+* プロジェクト名：Python-xy
   * バージョン x.y の Python ドキュメントの翻訳管理
   * 最新以外のバージョンはこのプロジェクト
 
@@ -121,7 +127,7 @@ Transifex のプロジェクト URL と、それに対応する Python バージ
 
 ```
 # Python 3.7 の翻訳を開始する場合
-python    (3.6) -> python    (3.7)
+python    (3.6) -> python    (3.7) ※ 最新バージョン用
                 -> python-36 (3.6) ※ 新規作成
 python-35 (3.5) -> python-35 (3.5)
 python-27 (2.7) -> python-27 (2.7)
