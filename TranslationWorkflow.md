@@ -23,10 +23,14 @@ Transifex プロジェクトへの pull/push では API Token を設定した .t
 
 これらの秘匿すべきファイルをビルド環境へ送り込むために、[travis encrypt-file](https://docs.travis-ci.com/user/encrypting-files/#Encrypting-multiple-files) コマンドを使用する。
 
+鍵ファイル名の末尾に使用するブランチを追記しておき、問題が起きたときの対処の範囲を狭めておく。
+(以下は Python 3.6 での例。)
+.transifexrc はファイル名が決められているため、ファイルの内容の編集で対応する。
+
 ```bash
-tar -cf secrets.tar .transifexrc .ssh/python-docs-ja .ssh/cpython-doc-catalog
-travis encrypt-file secrets.tar -r python/python-docs-ja
-mv secrets.tar.enc .../python-docs-ja/
+tar -cf secrets_3.6.tar .transifexrc .ssh/python-docs-ja_3.6 .ssh/cpython-doc-catalog_catalog-3.6
+travis encrypt-file secrets_3.6.tar -r python/python-docs-ja
+mv secrets_3.6.tar.enc .../python-docs-ja/
 ```
 
 secrets.tar.enc を commit して準備は完了。
