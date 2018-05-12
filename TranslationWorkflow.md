@@ -40,7 +40,7 @@ hexdump -n 32 -e '8/8 "%016X" 1 "\n"' /dev/random
 
 ```bash
 tar -cf secrets_3.6.tar .transifexrc .ssh/python-docs-ja_3.6 .ssh/cpython-doc-catalog_catalog-3.6
-travis encrypt-file secrets_3.6.tar -r python/python-docs-ja
+openssl aes-256-cbc -K <鍵> -iv <初期ベクトル> -in secrets_3.6.tar -out secrets_3.6.tar.enc
 mv secrets_3.6.tar.enc .../python-docs-ja/
 ```
 
