@@ -37,6 +37,9 @@ hexdump -n 32 -e '8/8 "%016X" 1 "\n"' /dev/random
 ```
 
 以下は Python 3.6 での暗号化ファイルの作成例。
+鍵と初期ベクトルは Travis CI の環境変数として保存しておく。
+(Travis CI の環境変数はログに出力されず、プルリクエストでは利用できなくなっているため、
+秘匿情報を保存するのに使える。)
 
 ```bash
 tar -cf secrets_3.6.tar .transifexrc .ssh/python-docs-ja_3.6 .ssh/cpython-doc-catalog_catalog-3.6
