@@ -36,17 +36,22 @@ openssl コマンドで必要となる鍵 (64桁の16進文字列) と初期ベ�
 hexdump -n 32 -e '8/8 "%016X" 1 "\n"' /dev/random
 ```
 
-(以下は Python 3.6 での例。)
+以下は Python 3.6 での暗号化ファイルの作成例。
 
 ```bash
 tar -cf secrets_3.6.tar .transifexrc .ssh/python-docs-ja_3.6 .ssh/cpython-doc-catalog_catalog-3.6
-openssl aes-256-cbc -K <鍵> -iv <初期ベクトル> -in secrets_3.6.tar -out secrets_3.6.tar.enc
+openssl aes-256-cbc -K ${鍵} -iv ${初期ベクトル} -in secrets_3.6.tar -out secrets_3.6.tar.enc
 mv secrets_3.6.tar.enc .../python-docs-ja/
 ```
 
-secrets.tar.enc を commit して準備は完了。
+secrets_3.6.tar.enc を commit して準備は完了。
 
-`travis encrypt-file` コマンドの出力に復号用のコマンドが含まれているので、`.travis.yml` の手順に含めておく。
+復号コマンドは次の通りで、これは `.travis.yml` の手順に含めておく。
+*注意:* 過って push してしまうのを防ぐため `secrets_3.6.tar` を CI 環境のローカルレポジトリ内に出力しないこと。
+
+```bash
+openssl aes-256-cbc -K ${鍵} -iv ${初期ベクトル} -in /path/to/secrets_3.6.tar.enc -out ~/secrets_3.6.tar -d
+```
 
 ## ワークフロー概要
 
