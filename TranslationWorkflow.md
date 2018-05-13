@@ -33,7 +33,7 @@ openssl コマンドで必要となる鍵 (64桁の16進文字列) と初期ベ�
 例えば、次のコマンドで生成する。
 
 ```bash
-hexdump -n 32 -e '8/8 "%016X" 1 "\n"' /dev/random
+hexdump -n 16 -e '4/4 "%08X" 1 "\n"' /dev/random
 ```
 
 以下は Python 3.6 での暗号化ファイルの作成例。
