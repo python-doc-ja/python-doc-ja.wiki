@@ -6,10 +6,43 @@
 
 (以下では 3.7 のリリースに伴う作業を例とします。それ以外のバージョンでは適宜読み替えてください。)
 
+## 構成要素
+
+翻訳プラットフォームは次の要素から構成されています。
+
+* python/cpython レポジトリ
+  * CPython 本家のレポジトリ
+* python-doc-ja/cpython-doc-catalog レポジトリ
+  * 翻訳テンプレートファイルの管理
+* Transifex プロジェクト (python-doc Organization)
+  * 翻訳サービス
+* python/python-docs-ja
+  * 翻訳ファイルの管理
+
+翻訳が処理される流れは次のようになっています。
+
+```
+python/cpython
+↓
+↓ fork
+↓
+python-doc-ja/cpython-doc-catalog
+↓
+↓ 翻訳テンプレートファイルのアップロード
+↓
+Transifex
+↓
+↓ 翻訳ファイルのダウンロード
+↓
+python/python-docs-ja
+```
+
+この構成要素それぞれで順次新バージョン対応を行っていきます。
+
 ## Transifex の準備
 
-訳文を管理するサービスは Transifex を使っています。
-Transifex はプロジェクトという単位で訳文を管理し、
+翻訳を管理するサービスは Transifex を使っています。
+Transifex はプロジェクトという単位で翻訳を管理し、
 Transifex のプロジェクトが Python のマイナーバージョン (Python 3.6 など) に対応しています。
 
 ### Transifex のプロジェクト構成
@@ -44,7 +77,8 @@ python-doc という組織でプロジェクトを作成後、翻訳メモリを
 ### 原文と訳文のアップロード
 
 新規に作成した python-36 プロジェクトの中身が空なので、翻訳テンプレートファイルと翻訳ファイルをアップロードします。
-翻訳
+
+
 
 # ↓メモ
 
