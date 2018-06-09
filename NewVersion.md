@@ -10,23 +10,23 @@
 
 翻訳プラットフォームは次の要素から構成されています。
 
-* python/cpython レポジトリ
+* [cpython](https://github.com/python/cpython.git) レポジトリ
   * CPython 本家のレポジトリ
-* python-doc-ja/cpython-doc-catalog レポジトリ
+* [cpython-doc-catalog](https://github.com/python-doc-ja/cpython-doc-catalog.git) レポジトリ
   * 翻訳テンプレートファイルの管理
-* Transifex プロジェクト (python-doc Organization)
+* Transifex プロジェクト ([python-doc Organization](https://www.transifex.com/python-doc/))
   * 翻訳サービス
-* python/python-docs-ja
+* [python-docs-ja](https://github.com/python/python-docs-ja.git) レポジトリ
   * 翻訳ファイルの管理
 
 翻訳が処理される流れは次のようになっています。
 
 ```
-python/cpython
+cpython
 ↓
 ↓ fork
 ↓
-python-doc-ja/cpython-doc-catalog
+cpython-doc-catalog
 ↓
 ↓ 翻訳テンプレートファイルのアップロード
 ↓
@@ -34,7 +34,7 @@ Transifex
 ↓
 ↓ 翻訳ファイルのダウンロード
 ↓
-python/python-docs-ja
+python-docs-ja
 ```
 
 この構成要素それぞれで順次新バージョン対応を行っていきます。
@@ -47,36 +47,51 @@ Transifex のプロジェクトが Python のマイナーバージョン (Python
 
 ### Transifex のプロジェクト構成
 
-* プロジェクト名：Python
+* プロジェクト名：Python (プロジェクト URL: python)
   * 最新の Python ドキュメントの翻訳管理
   * 最新バージョンは常にこのプロジェクト
-* プロジェクト名：Python-xy
+* プロジェクト名：Python x.y (プロジェクト URL: python-xy)
   * バージョン x.y の Python ドキュメントの翻訳管理
   * 最新以外のバージョンはこのプロジェクト
+
+### Transifex の新バージョン対応
 
 新しいバージョンの翻訳を始めるときは、次のように対応する Python のバージョンを変更します。
 Transifex のプロジェクト URL と、それに対応する Python バージョンを括弧で括って表記します。
 
 ```
 # Python 3.7 の翻訳を開始する場合
-python    (3.6) -> python    (3.7) ※ 最新バージョン用
-                -> python-36 (3.6) ※ 新規作成
-python-35 (3.5) -> python-35 (3.5)
-python-27 (2.7) -> python-27 (2.7)
+Python     (3.6) -> Python     (3.7) ※ 最新バージョン用
+                 -> Python 3.6 (3.6) ※ 新規作成
+Python 3.5 (3.5) -> Python 3.5 (3.5)
+Python 2.7 (2.7) -> Python 2.7 (2.7)
 ```
-
-### Transifex の新バージョン対応
 
 最新より1つ古いバージョンの 3.6 用の Transifex プロジェクトを作成します。
 2017/02/17時点で、翻訳プロジェクトに様々な言語が登録されるようになっているため、プロジェクトの URL 設定は python-36 のような言語に依存しないプロジェクト名にしています。
 細かい設定は他のプロジェクトの設定などを参考にしてください。
 
 python-doc という組織でプロジェクトを作成後、翻訳メモリを共有するために、組織の管理画面で新しく作ったプロジェクトを翻訳メモリのグループに追加します。
-次に、プロジェクトの管理画面で翻訳メモリから自動で翻訳文を埋める設定をします。
+プロジェクトの管理画面で翻訳メモリから自動で翻訳文を埋める設定をもしておきます。
 
 ### 原文と訳文のアップロード
 
-新規に作成した python-36 プロジェクトの中身が空なので、翻訳テンプレートファイルと翻訳ファイルをアップロードします。
+新たに作成した python-36 プロジェクトの中身が空なので、翻訳テンプレートファイルと翻訳ファイルをアップロードします。
+
+まずは cpython-doc-catalog レポジトリと python-docs-ja レポジトリを手元に clone し、次のような構成を作ります。
+
+```
+cpython-doc-catalog # cpython-doc-catalog を clone
+  `- Doc/
+       `- locales/
+            `- .tx/config
+            `- ja/LC_MESSAGES/ # python-docs-ja への symlink
+python-docs-ja # python-docs-ja を clone
+  `- about.po
+     ...
+```
+
+Transifex の設定ファイルである .tx/config を python-36 プロジェクト用に作り直します。
 
 
 
