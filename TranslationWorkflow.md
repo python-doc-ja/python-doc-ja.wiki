@@ -93,8 +93,9 @@ python-docs-ja # python-docs-ja を clone
 次の手順の CI ビルドを定期的に実行する。
 （ここでは Python 3.6 を例に取る。）
 
+1. python-docs-ja レポジトリの 3.6 ブランチを clone
 1. cpython-doc-catalog レポジトリの catalog-3.6 ブランチを clone
-1. python-docs-ja レポジトリの 3.6 ブランチを Doc/locales/ja/LC_MESSAGES に clone
+1. cpython-doc-catalog の Doc/locales/ja/LC_MESSAGES ディレクトリを python-docs-ja への symlink として作成
 1. 仮想環境を作成し、依存関係をインストール
 1. Transifex の Python 3.6 プロジェクトからカタログをダウンロード
 1. カタログを python-docs-ja レポジトリの 3.6 ブランチに push
