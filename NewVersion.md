@@ -38,6 +38,50 @@ Transifex
 python-docs-ja
 ```
 
+### 原文のブランチ構成
+
+原文と翻訳テンプレートファイル (.pot ファイル) は [cpython](https://github.com/python/cpython) レポジトリを fork した
+[cpython-doc-catalog](https://github.com/python-doc-ja/cpython-doc-catalog) レポジトリで管理しています。
+ブランチ構成は次の通りです。
+
+* https://github.com/python/cpython.git # 本家のレポジトリ
+  * master # 最新の開発バージョン
+  * 3.7
+  * 3.6
+  * 2.7
+* https://github.com/python-doc-ja/cpython-doc-catalog.git # 原文と翻訳テンプレートファイルを管理するレポジトリ
+  * catalog-3.7 # cpython の 3.7 ブランチから分岐したブランチ
+  * catalog-3.6 # cpython の 3.6 ブランチから分岐したブランチ
+  * catalog-2.7 # cpython の 2.7 ブランチから分岐したブランチ
+
+Python 3.7 の beta 版が出るタイミングで本家のレポジトリの master から新たに 3.7 ブランチが切られ、
+master ブランチは次のバージョンの開発に移ります。
+
+それを受けて cpython-doc-catalog レポジトリで catalog-3.7 ブランチを新たに作成します。
+
+### Transifex のプロジェクト構成
+
+翻訳を管理するサービスは Transifex を使っています。
+Transifex はプロジェクトという単位で翻訳を管理し、
+Transifex のプロジェクトが Python のマイナーバージョン (Python 3.6 など) に対応しています。
+
+* プロジェクト名：Python (プロジェクト URL: python)
+  * 最新の Python ドキュメントの翻訳管理
+  * 最新バージョンは常にこのプロジェクト
+* プロジェクト名：Python x.y (プロジェクト URL: python-xy)
+  * バージョン x.y の Python ドキュメントの翻訳管理
+  * 最新以外のバージョンはこのプロジェクト
+
+### 訳文のブランチ構成
+
+翻訳ファイル (.po ファイル) は [python-docs-ja](https://github.com/python/python-docs-ja) で管理しています。
+ブランチ構成は次の通りです。
+
+* https://github.com/python/python-docs-ja.git # 翻訳ファイルを管理するレポジトリ
+  * 3.7
+  * 3.6
+  * 2.7
+
 この構成要素それぞれで順次新バージョン対応を行っていきます。
 
 ## ツールのインストール
@@ -59,22 +103,9 @@ username = <ユーザー名>
 password = <パスワード>
 ```
 
-## Transifex プロジェクトの準備
+## 前最新バージョンの作業
 
-翻訳を管理するサービスは Transifex を使っています。
-Transifex はプロジェクトという単位で翻訳を管理し、
-Transifex のプロジェクトが Python のマイナーバージョン (Python 3.6 など) に対応しています。
-
-### Transifex のプロジェクト構成
-
-* プロジェクト名：Python (プロジェクト URL: python)
-  * 最新の Python ドキュメントの翻訳管理
-  * 最新バージョンは常にこのプロジェクト
-* プロジェクト名：Python x.y (プロジェクト URL: python-xy)
-  * バージョン x.y の Python ドキュメントの翻訳管理
-  * 最新以外のバージョンはこのプロジェクト
-
-### Transifex の新バージョン対応
+### Transifex の前最新バージョン用プロジェクトの作成
 
 新しいバージョンの翻訳を始めるときは、次のように対応する Python のバージョンを変更します。
 Transifex のプロジェクト URL と、それに対応する Python バージョンを括弧で括って表記します。
@@ -98,56 +129,79 @@ python-doc という組織でプロジェクトを作成後、翻訳メモリを
 
 新たに作成した python-36 プロジェクトの中身が空なので、翻訳テンプレートファイルと翻訳ファイルをアップロードします。
 
-まずは cpython-doc-catalog レポジトリと python-docs-ja レポジトリを手元に clone し、次のような構成を作ります。
+まずは cpython-doc-catalog レポジトリの catalog-3.6 ブランチと
+python-docs-ja レポジトリの 3.6 ブランチを手元に clone し、次のような構成を作ります。
 
 ```
-cpython-doc-catalog # cpython-doc-catalog を clone
+cpython-doc-catalog # cpython-doc-catalog の catalog-3.6 ブランチを clone
   `- Doc/
        `- locales/
             `- .tx/config
             `- ja/LC_MESSAGES/ # python-docs-ja への symlink
-python-docs-ja # python-docs-ja を clone
+python-docs-ja # python-docs-ja の 3.6 ブランチを clone
   `- about.po
      ...
 ```
 
-Transifex の設定ファイルである .tx/config を python-36 プロジェクト用に作り直します。
+```
+$ git clone --branch catalog-3.6 https://github.com/python-doc-ja/cpython-doc-catalog.git
+$ git clone --branch 3.6 https://github.com/python/python-docs-ja.git
+$ BASEDIR=$(pwd)
+$ cd cpython-doc-catalog/Doc/locales/ja
+$ ln -s ${BASEDIR}/python-docs-ja LC_MESSAGES
+```
 
-**TODO:** .tx/config 作成手順
+Transifex の設定ファイルである `.tx/config` を python-36 プロジェクト用に作り直します。
 
-**TODO:** アップロード手順
+```
+$ cd ${BASEDIR}/cpython-doc-catalog/Doc/locales
+$ rm -rf .tx
+$ sphinx-intl create-txconfig
+$ sphinx-intl update-txconfig-resources --transifex-project-name=python-36 --locale-dir . --pot-dir pot
+```
 
-## 前最新バージョンの CD 設定変更
+設定ファイルが作成できたら原文をアップロードします。
+
+```
+$ tx push -t
+```
+
+翻訳メモリの設定が効いていることを確認するために、しばらく時間を置いた後、Transifex の画面で訳文が当たっていることを確認します。
+
+最後に訳文をアップロードして Transifex に対しての作業は完了です。
+
+```
+$ tx push -s
+```
+
+**注意:** `.tx/config` の変更は cpython-doc-catalog レポジトリに push しないでください。
+`.tx/config` は Continuous Delivery のジョブで更新されます。
+
+## 前最新バージョンの Continuous Delivery 設定変更
 
 前最新バージョンの Travis CI 設定を変更します。
 
+python-docs-ja の 3.6 ブランチにある .travis.yml に含まれている変数 `TRANSIFEX_PROJECT` の値を次のように修正します。
 
-## 
+```yaml
+env:
+  global:
+    # branch name of python-docs-ja repository
+    - DOCS_BRANCH=3.6
+    # branch name of cpython repository
+    - CPYTHON_BRANCH=3.6
+    # branch name of cpython-doc-catalog repository
+    - CATALOG_BRANCH=catalog-3.6
+    # Transifex project name
+    - TRANSIFEX_PROJECT=python-36
+```
+
+`.travis.yml` の修正を push することで Continuous Delivery のジョブが動きます。
+正常終了することを見届けて、前最新バージョンに対する対応は完了です。
+
+## 新バージョンの作業
 
 # ↓メモ
-
-## 原文の準備
-
-### 原文のブランチ構成
-
-原文と翻訳テンプレートファイル (.pot ファイル) は [cpython](https://github.com/python/cpython) レポジトリを fork した
-[cpython-doc-catalog](https://github.com/python-doc-ja/cpython-doc-catalog) レポジトリで管理しています。
-ブランチ構成は次の通りです。
-
-* https://github.com/python/cpython.git # 本家のレポジトリ
-  * master # 最新の開発バージョン
-  * 3.7
-  * 3.6
-  * 2.7
-* https://github.com/python-doc-ja/cpython-doc-catalog.git # 原文と翻訳テンプレートファイルを管理するレポジトリ
-  * catalog-3.7 # cpython の 3.7 ブランチから分岐したブランチ
-  * catalog-3.6 # cpython の 3.6 ブランチから分岐したブランチ
-  * catalog-2.7 # cpython の 2.7 ブランチから分岐したブランチ
-
-Python 3.7 の beta 版が出るタイミングで本家のレポジトリの master から新たに 3.7 ブランチが切られ、
-master ブランチは次のバージョンの開発に移ります。
-
-それを受けて cpython-doc-catalog レポジトリで catalog-3.7 ブランチを新たに作成します。
 
 ### 原文の新バージョン対応
 
@@ -166,15 +220,6 @@ $ git push --set-upstream origin/catalog-3.7
 
 ## 訳文の準備
 
-### 訳文のブランチ構成
-
-翻訳ファイル (.po ファイル) は [python-docs-ja](https://github.com/python/python-docs-ja) で管理しています。
-ブランチ構成は次の通りです。
-
-* https://github.com/python/python-docs-ja.git # 翻訳ファイルを管理するレポジトリ
-  * 3.7
-  * 3.6
-  * 2.7
 
 ### 訳文の新バージョン対応
 
@@ -212,23 +257,4 @@ env:
     - TRANSIFEX_PROJECT=python
 ```
 
-python-docs-ja の 3.6 ブランチにある .travis.yml に含まれているバージョンを次のように修正します。
 
-```
-env:
-  global:
-    # branch name of python-docs-ja repository
-    - DOCS_BRANCH=3.6
-    # branch name of cpython repository
-    - CPYTHON_BRANCH=3.6
-    # branch name of cpython-doc-catalog repository
-    - CATALOG_BRANCH=catalog-3.6
-    # Transifex project name
-    - TRANSIFEX_PROJECT=python-36
-```
-
-
-
-
-Transifex に新たに作成した python-36 プロジェクトに訳文を登録するために
-手動で push
