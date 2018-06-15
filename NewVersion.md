@@ -151,7 +151,7 @@ $ cd cpython-doc-catalog/Doc/locales/ja
 $ ln -s ${BASEDIR}/python-docs-ja LC_MESSAGES
 ```
 
-Transifex の設定ファイルである `.tx/config` を python-36 プロジェクト用に作り直します。
+Transifex のプロジェクト設定ファイルである `.tx/config` を python-36 プロジェクト用に作り直します。
 
 ```
 $ cd ${BASEDIR}/cpython-doc-catalog/Doc/locales
@@ -201,8 +201,6 @@ env:
 
 ## 新バージョンの作業
 
-# ↓メモ
-
 ### 原文の新バージョン対応
 
 cpython-doc-catalog レポジトリにブランチ 3.7 から分岐した catalog-3.7 ブランチを作ります。
@@ -218,8 +216,8 @@ $ git commit --allow-empty -m 'Create branch catalog-3.7'
 $ git push --set-upstream origin/catalog-3.7
 ```
 
-## 訳文の準備
-
+**注意:** Transifex のプロジェクト設定ファイルである `.tx/config` は Continuous Delivery の処理で作成されるので、
+ここでは作業をする必要はありません。
 
 ### 訳文の新バージョン対応
 
@@ -241,10 +239,24 @@ $ git commit --allow-empty -m 'Initial commit'
 python-docs-ja レポジトリでは Travis CI の設定ファイルも管理しています。
 ルートディレクトリにある既存の `.travis.yml` ファイルをコピーし、新バージョン用の `.travis.yml` を作成します。
 
+[[秘密鍵の取り扱い|TranslationWorkflow#秘密鍵の取り扱い]] を参照し、
+cpython-doc-catalog レポジトリと python-docs-ja レポジトリへ push するための Deploy key を設定します。
+
+秘密鍵を暗号化するときに使用した「鍵」と「初期ベクトル」は Travis CI プロジェクトに、
+`encryption_37_K` 変数および `encryption_37_iv` として登録してください。
+
+**注意:** 暗号化していない秘密鍵の値を含んだファイルをレポジトリに push しないよう注意してください。
+もし過って push してことに気付いたときは、すぐに Deploy key の設定を無効にし、レポジトリから該当ファイルを削除してください。
+
+**TODO:** Transifex の Token 作成手順を書く
+
 2018/04/01 時点で、修正すべき箇所は変数として抜き出され、グローバル変数としてまとめてあり、次のように修正します。
-(TRANSIFEX_PROJECT の値を python にしているのに注意してください。)
+(変数 `TRANSIFEX_PROJECT` の値を python にしているのに注意してください。)
 
 ```
+branches:
+  only:
+  - 3.7
 env:
   global:
     # branch name of python-docs-ja repository
@@ -255,6 +267,8 @@ env:
     - CATALOG_BRANCH=catalog-3.7
     # Transifex project name
     - TRANSIFEX_PROJECT=python
+# (中略)
+- openssl aes-256-cbc -K ${encryption_37_K} -iv ${encryption_37_iv} -in "${BASEDIR}/python-docs-ja/secrets_${DOCS_BRANCH}.tar.enc" -out ~/secrets_{DOCS_BRANCH}.tar -d
 ```
 
 
