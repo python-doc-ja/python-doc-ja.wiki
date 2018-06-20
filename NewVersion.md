@@ -181,7 +181,7 @@ $ tx push -s
 
 前最新バージョンの Travis CI 設定を変更します。
 
-python-docs-ja の 3.6 ブランチにある .travis.yml に含まれている変数 `TRANSIFEX_PROJECT` の値を次のように修正します。
+python-docs-ja の 3.6 ブランチにある .travis.yml に設定されている環境変数 `TRANSIFEX_PROJECT` の値を次のように修正します。
 
 ```yaml
 env:
@@ -213,7 +213,7 @@ $ git fetch upstream
 $ git checkout -t upstream/3.7
 $ git checkout -b catalog-3.7
 $ git commit --allow-empty -m 'Create branch catalog-3.7'
-$ git push --set-upstream origin/catalog-3.7
+$ git push --set-upstream origin catalog-3.7
 ```
 
 **注意:** Transifex のプロジェクト設定ファイルである `.tx/config` は Continuous Delivery の処理で作成されるので、
@@ -229,29 +229,20 @@ $ git push --set-upstream origin/catalog-3.7
 **TODO: コマンドの検証**
 
 ```
+$ git clone --branch 3.6 https://github.com/python/python-docs-ja
 $ git checkout --orphan 3.7
-$ git reset --hard
-$ git commit --allow-empty -m 'Initial commit'
+$ git rm --cached -r *
 ```
 
 ### CI 設定の新バージョン対応
 
 python-docs-ja レポジトリでは Travis CI の設定ファイルも管理しています。
-ルートディレクトリにある既存の `.travis.yml` ファイルをコピーし、新バージョン用の `.travis.yml` を作成します。
 
-[[秘密鍵の取り扱い|TranslationWorkflow#秘密鍵の取り扱い]] を参照し、
-cpython-doc-catalog レポジトリと python-docs-ja レポジトリへ push するための Deploy key を設定します。
+さきほどのコマンドを実行したなら、3.6 ブランチの `.travis.yml` が残っているはずなので、
+これを修正して 3.7 用にします。
 
-秘密鍵を暗号化するときに使用した「鍵」と「初期ベクトル」は Travis CI プロジェクトに、
-`encryption_37_K` 変数および `encryption_37_iv` として登録してください。
-
-**注意:** 暗号化していない秘密鍵の値を含んだファイルをレポジトリに push しないよう注意してください。
-もし過って push してことに気付いたときは、すぐに Deploy key の設定を無効にし、レポジトリから該当ファイルを削除してください。
-
-**TODO:** Transifex の Token 作成手順を書く
-
-2018/04/01 時点で、修正すべき箇所は変数として抜き出され、グローバル変数としてまとめてあり、次のように修正します。
-(変数 `TRANSIFEX_PROJECT` の値を python にしているのに注意してください。)
+2018/04/01 時点で、修正すべき箇所は4つの環境変数、ビルド対象のブランチ名、 openssl コマンドのオプションにある2つの変数名で、次のように修正します。
+(環境変数 `TRANSIFEX_PROJECT` の値を python にしているのに注意してください。)
 
 ```
 branches:
@@ -271,4 +262,25 @@ env:
 - openssl aes-256-cbc -K ${encryption_37_K} -iv ${encryption_37_iv} -in "${BASEDIR}/python-docs-ja/secrets_${DOCS_BRANCH}.tar.enc" -out ~/secrets_{DOCS_BRANCH}.tar -d
 ```
 
+cpython-doc-catalog レポジトリと python-docs-ja レポジトリへ push するのに使う SSH 鍵を、
+それぞれ `cpython-doc-catalog_catalog-3.7` 、 `python-docs-ja_3.7` という名前で作成します。
+この鍵をそれぞれのレポジトリの Deploy key として登録します。
+Transifex で Python 3.7 プロジェクト用の API Token を生成し、 `~/.transifexrc` に次のように設定します。
 
+```
+[https://www.transifex.com]
+hostname = https://www.transifex.com
+password = <API Token>
+token = 
+username = api
+```
+
+[[秘密鍵の取り扱い|TranslationWorkflow#秘密鍵の取り扱い]] を参照し、秘密鍵を暗号化したファイルを作成します。
+秘密鍵を暗号化するときに使用した「鍵」と「初期ベクトル」は Travis CI プロジェクトに、
+`encryption_37_K` 変数および `encryption_37_iv` として登録してください。
+
+**注意:** 暗号化していない秘密鍵の値を含んだファイルをレポジトリに push しないよう注意してください。
+もし過って push していたことに気付いたときは、すぐに Deploy key の設定を無効にし、レポジトリから該当ファイルを削除してください。
+
+ここまでの作業結果を python-docs-ja レポジトリに push して作業は完了です。
+この push がトリガーとなり Tranvis CI のジョブが起動します。
