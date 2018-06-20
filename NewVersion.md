@@ -280,7 +280,17 @@ username = api
 `encryption_37_K` 変数および `encryption_37_iv` として登録してください。
 
 **注意:** 暗号化していない秘密鍵の値を含んだファイルをレポジトリに push しないよう注意してください。
+過ってレポジトリに commit しないように `.gitignore` ファイルに記載しておきましょう。
 もし過って push していたことに気付いたときは、すぐに Deploy key の設定を無効にし、レポジトリから該当ファイルを削除してください。
 
 ここまでの作業結果を python-docs-ja レポジトリに push して作業は完了です。
 この push がトリガーとなり Tranvis CI のジョブが起動します。
+
+```
+$ emacs .gitignore
+$ cat .gitignore
+## => secrets_3.7.tar
+$ emacs README # 適宜修正
+$ git add .gitignore README secrets_3.7.tar
+$ git commit -m 'Create branch 3.7'
+```
