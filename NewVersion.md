@@ -7,6 +7,13 @@
 以下では 3.7 のリリースに伴う作業を例とします。それ以外のバージョンでは適宜読み替えてください。
 新バージョンが出たことにより、最新ではなくなったバージョン (3.7 が出たときの 3.6 のこと) を「前最新バージョン」と呼ぶことにします。
 
+## 事前調整
+
+日本語翻訳チームが使っている Transifex project は他の言語の翻訳チームも使っています。
+Transifex の設定を修正する前に [Doc-SIG](https://mail.python.org/mailman/listinfo/doc-sig) や
+Transifex の [Announce](https://docs.transifex.com/teams/announcements-and-discussions) 機能を使い
+必要な連絡を行うこと。
+
 ## 構成要素
 
 翻訳プラットフォームは次の要素から構成されています。
