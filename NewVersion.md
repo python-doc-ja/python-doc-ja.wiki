@@ -144,18 +144,18 @@ cpython-doc-catalog # cpython-doc-catalog の catalog-3.6 ブランチを clone
   `- Doc/
        `- locales/
             `- .tx/config
-            `- ja/LC_MESSAGES/ # python-docs-ja への symlink
-python-docs-ja # python-docs-ja の 3.6 ブランチを clone
-  `- about.po
-     ...
+            `- ja/LC_MESSAGES/ # python-docs-ja の 3.6 ブランチを clone
+                 `- about.po
+                 ...
 ```
+
+`LC_MESSAGES` ディレクトリを python-docs-ja ディレクトリへの symlink とすると
+訳文のアップロードに失敗する (Transifex client 0.13.3 で確認) ので直接 clone する。
 
 ```
 $ git clone --branch catalog-3.6 https://github.com/python-doc-ja/cpython-doc-catalog.git
-$ git clone --branch 3.6 https://github.com/python/python-docs-ja.git
-$ BASEDIR=$(pwd)
 $ cd cpython-doc-catalog/Doc/locales/ja
-$ ln -s ${BASEDIR}/python-docs-ja LC_MESSAGES
+$ git clone --branch 3.6 https://github.com/python/python-docs-ja.git LC_MESSAGES
 ```
 
 Transifex のプロジェクト設定ファイルである `.tx/config` を python-36 プロジェクト用に作り直します。
