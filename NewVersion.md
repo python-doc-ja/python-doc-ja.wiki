@@ -300,4 +300,5 @@ $ cat .gitignore
 $ emacs README # 適宜修正
 $ git add .gitignore README secrets_3.7.tar.enc .travis.yml
 $ git commit -m 'Create branch 3.7'
+$ git push --set-upstream origin 3.7
 ```
