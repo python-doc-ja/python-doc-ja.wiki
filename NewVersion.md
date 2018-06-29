@@ -302,3 +302,5 @@ $ git add .gitignore README secrets_3.7.tar.enc .travis.yml
 $ git commit -m 'Create branch 3.7'
 $ git push --set-upstream origin 3.7
 ```
+
+ 正常終了することを見届けて、前最新バージョンに対する対応は完了です。
