@@ -249,7 +249,7 @@ python-docs-ja レポジトリでは Travis CI の設定ファイルも管理し
 これを修正して 3.7 用にします。
 
 2018/04/01 時点で、修正すべき箇所は4つの環境変数、ビルド対象のブランチ名、 openssl コマンドのオプションにある2つの変数名で、次のように修正します。
-(環境変数 `TRANSIFEX_PROJECT` の値を python にしているのに注意してください。)
+(環境変数 `TRANSIFEX_PROJECT` の値を `python-newest` にしているのに注意してください。)
 
 ```
 branches:
@@ -264,7 +264,7 @@ env:
     # branch name of cpython-doc-catalog repository
     - CATALOG_BRANCH=catalog-3.7
     # Transifex project name
-    - TRANSIFEX_PROJECT=python
+    - TRANSIFEX_PROJECT=python-newest
 # (中略)
 - openssl aes-256-cbc -K ${encryption_37_K} -iv ${encryption_37_iv} -in "${BASEDIR}/python-docs-ja/secrets_${DOCS_BRANCH}.tar.enc" -out ~/secrets_{DOCS_BRANCH}.tar -d
 ```
