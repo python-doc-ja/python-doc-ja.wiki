@@ -233,8 +233,6 @@ $ git push --set-upstream origin catalog-3.7
 訳文の履歴の管理は Transifex の責務となるため、
 訳文のブランチは他のブランチと関係を持たない形で作成します。
 
-**TODO: コマンドの検証**
-
 ```
 $ git clone --branch 3.6 https://github.com/python/python-docs-ja
 $ git checkout --orphan 3.7
@@ -306,4 +304,5 @@ $ git push --set-upstream origin 3.7
 初回のビルドでは `.tx/config` が生成されていないため訳文の取得に失敗しますが、
 その後で行う原文の更新にて自動生成されるので無視して構いません。
 
-その次のビルドでジョブが正常終了することを見届けて、前最新バージョンに対する対応は完了です。
+その次のビルドでジョブが正常終了することを見届けたら、
+3.7 ブランチを cron job に設定して、前最新バージョンに対する対応は完了です。
