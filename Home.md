@@ -11,5 +11,6 @@
 * 管理者向け
   - [[翻訳のワークフロー|TranslationWorkflow]]
   - [[rst ファイルを直接翻訳する際のルール|TranslationRules]]
+  - [[責任者|PeopleInCharge]]
   - docs.python.jp 向けの作業
     * [[原文の更新|HowToUpdateOriginal]]
