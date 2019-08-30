@@ -72,7 +72,7 @@ master ブランチは次のバージョンの開発に移ります。
 Transifex はプロジェクトという単位で翻訳を管理し、
 Transifex のプロジェクトが Python のマイナーバージョン (Python 3.6 など) に対応しています。
 
-* プロジェクト名：Python (プロジェクト URL: python)
+* プロジェクト名：Python (プロジェクト URL: python-newest)
   * 最新の Python ドキュメントの翻訳管理
   * 最新バージョンは常にこのプロジェクト
 * プロジェクト名：Python x.y (プロジェクト URL: python-xy)
