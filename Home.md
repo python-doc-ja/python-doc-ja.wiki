@@ -10,6 +10,7 @@
   - [[HTML Help のビルド|HTMLHelpBuild]]
 * 管理者向け
   - [[翻訳のワークフロー (環境準備、定期ビルド等)|TranslationWorkflow]]
+  - [[新バージョン対応|NewVersion]]
   - [[rst ファイルを直接翻訳する際のルール|TranslationRules]]
   - [[責任者|PeopleInCharge]]
   - docs.python.jp 向けの作業
