@@ -239,7 +239,7 @@ $ git push --set-upstream origin catalog-3.7
 ```
 $ git clone --branch 3.6 https://github.com/python/python-docs-ja
 $ git checkout --orphan 3.7
-$ git rm --cached -r *
+$ git rm --cached -r * # ドットファイル以外の全てのファイルを削除
 ```
 
 ### CI 設定の新バージョン対応
