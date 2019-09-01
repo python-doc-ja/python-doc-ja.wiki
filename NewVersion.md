@@ -324,8 +324,8 @@ username = api
 $ emacs .gitignore
 $ cat .gitignore
 ## => secrets_3.7.tar
-$ emacs README # 適宜修正
-$ git add .gitignore README secrets_3.7.tar.enc .travis.yml
+$ emacs README.md # 適宜修正
+$ git add .gitignore README.md secrets_3.7.tar.enc .travis.yml
 $ git commit -m 'Create branch 3.7'
 $ git push --set-upstream origin 3.7
 ```
