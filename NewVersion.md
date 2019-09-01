@@ -239,20 +239,33 @@ $ git push --set-upstream origin catalog-3.7
 ```
 $ git clone --branch 3.6 https://github.com/python/python-docs-ja
 $ git checkout --orphan 3.7
-$ git rm --cached -r * # ドットファイル以外の全てのファイルを削除
+$ git rm --cached -r *      # ドットファイル以外の全てのファイルをいったん削除
+$ git add scripts README.md # 残すものは個別に追加
 ```
 
 ### CI 設定の新バージョン対応
 
 python-docs-ja レポジトリでは Travis CI の設定ファイルも管理しています。
 
-さきほどのコマンドを実行したなら、3.6 ブランチの `.travis.yml` が残っているはずなので、
-これを修正して 3.7 用にします。
+さきほどのコマンドを実行したなら、3.6 ブランチのビルド用のファイル群が残っているはずなので、これらを修正して 3.7 用にします。
 
-2018/04/01 時点で、修正すべき箇所は4つの環境変数、ビルド対象のブランチ名、 openssl コマンドのオプションにある2つの変数名で、次のように修正します。
+~2018/04/01 時点で、修正すべき箇所は4つの環境変数、ビルド対象のブランチ名、 openssl コマンドのオプションにある2つの変数名で、次のように修正します。~
+
+2019/09/01 時点で、修正すべき箇所は
+
+- .travis.yml
+  - 3つの環境変数
+  - ビルド対象のブランチ名
+- scripts ディレクトリ以下のファイル
+  - ファイル名
+  - ファイルに含まれる openssl コマンドのオプションにある2つの変数名
+
+で、次のように修正します。
 (環境変数 `TRANSIFEX_PROJECT` の値を `python-newest` にしているのに注意してください。)
 
+.travis.yml
 ```
+...
 branches:
   only:
   - 3.7
@@ -266,8 +279,21 @@ env:
     - CATALOG_BRANCH=catalog-3.7
     # Transifex project name
     - TRANSIFEX_PROJECT=python-newest
-# (中略)
-- openssl aes-256-cbc -K ${encryption_37_K} -iv ${encryption_37_iv} -in "${BASEDIR}/python-docs-ja/secrets_${DOCS_BRANCH}.tar.enc" -out ~/secrets_{DOCS_BRANCH}.tar -d
+...
+```
+
+scripts/push/main.sh
+```
+...
+bash ${TRAVIS_BUILD_DIR}/scripts/${build_type}/prepare-build_3.7
+...
+```
+
+scripts/push/prepare-build_3.6 → scripts/push/prepare-build_3.7
+```
+...
+openssl aes-256-cbc -K ${encryption_37_K} -iv ${encryption_37_iv} -in "${BASEDIR}/python-docs-ja/secrets_${DOCS_BRANCH}.tar.enc" -out ~/secrets_${DOCS_BRANCH}.tar -d
+...
 ```
 
 cpython-doc-catalog レポジトリと python-docs-ja レポジトリへ push するのに使う SSH 鍵を、
