@@ -37,7 +37,7 @@ Python のドキュメントのマークアップには、 docutils プロジェ
 独自のディレクティブで拡張して利用しています。
 そして、 Sphinx というツールセットを利用して、HTML 出力へと変換しています。
 
-reST の [インラインマークアップ](http://www.python.jp/doc/release/documenting/rest.html#inline-markup) を参照してください。
+reST の [インラインマークアップ](https://www.sphinx-doc.org/ja/master/usage/restructuredtext/basics.html#inline-markup) を参照してください。
 
 ## Web UI の翻訳画面が正常に表示されない場合 ##
 
