@@ -96,18 +96,17 @@ Transifex のプロジェクトが Python のマイナーバージョン (Python
 まずは作業環境に必要なツールをインストールします。
 
 ```
-$ pip install transifex-client
-$ pip install sphinx-intl
+$ pip install transifex-client sphinx-intl
 ```
 
 Transifex のアカウント情報を `~/.transifexrc` に記入します。
 
 ```ini
 [https://www.transifex.com]
+api_hostname = https://api.transifex.com
 hostname = https://www.transifex.com
-token = 
-username = api
 password = <TX_TOKEN>
+username = api
 ```
 
 ## 前最新バージョンの作業
