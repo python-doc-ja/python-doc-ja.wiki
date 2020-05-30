@@ -175,7 +175,7 @@ $ tx push -s --parallel
 ```
 
 翻訳メモリの設定が効いていることを確認するために、しばらく時間を置いた後、Transifex の画面で訳文が当たっていることを確認します。
-(いつまで待っても翻訳メモリが適用されない場合は、設定漏れが無いか [[Transifex の前最新バージョン用プロジェクトの作成|https://github.com/python-doc-ja/python-doc-ja/wiki/NewVersion/_edit#transifex-%E3%81%AE%E5%89%8D%E6%9C%80%E6%96%B0%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E7%94%A8%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AE%E4%BD%9C%E6%88%90]] を見返してみてください。)
+(いつまで待っても翻訳メモリが適用されない場合は、設定漏れが無いか [[Transifex の前最新バージョン用プロジェクトの作成|https://github.com/python-doc-ja/python-doc-ja/wiki/NewVersion/#transifex-%E3%81%AE%E5%89%8D%E6%9C%80%E6%96%B0%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E7%94%A8%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AE%E4%BD%9C%E6%88%90]] を見返してみてください。)
 
 最後に最新の訳文をアップロードして Transifex に対しての作業は完了です。
 
