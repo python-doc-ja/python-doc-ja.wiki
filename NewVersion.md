@@ -127,9 +127,9 @@ Python 2.7 (2.7) -> Python 2.7 (2.7)
 最新より1つ古いバージョンの 3.6 用の Transifex プロジェクトを作成します。
 2017/02/17時点で、翻訳プロジェクトに様々な言語が登録されるようになっているため、プロジェクトの URL 設定は python-36 のような言語に依存しないプロジェクト名にしています。
 プロジェクトの Settings メニューにある細かい設定は他のプロジェクトの設定などを参考にしてください。
-プロジェクトの管理画面の Workflow タブにある `Translation Memory Fill-up` を有効にし、翻訳メモリから自動で翻訳文を埋める設定を保存するのを忘れないでください。
 
-python-doc という組織でプロジェクトを作成後、翻訳メモリを共有するために組織の管理画面を開き新しく作ったプロジェクトを翻訳メモリのグループ (グループ名: default) に追加します。
+プロジェクトの管理画面の Workflow タブにある `Translation Memory Fill-up` を有効にし、翻訳メモリから自動で翻訳文を埋める設定を保存するのを忘れないでください。
+右上の「Python document transla...」から「Organazation Settings」メニュー > 左のパネルの「Translation memory」と移動する。翻訳メモリを新しく作ったプロジェクト共有するために、翻訳メモリのグループ (グループ名: global) に追加します。
 
 ref. https://docs.transifex.com/setup/translation-memory/enabling-autofill
 
