@@ -180,7 +180,7 @@ $ tx push -s --parallel
 最後に最新の訳文をアップロードして Transifex に対しての作業は完了です。
 
 ```
-$ tx push -t -lja --parallel
+$ tx push -t -lja --force --no-interactive --parallel
 ```
 
 **注意:** `.tx/config` の変更は cpython-doc-catalog レポジトリに push しないでください。
