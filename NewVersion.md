@@ -106,8 +106,8 @@ Transifex のアカウント情報を `~/.transifexrc` に記入します。
 [https://www.transifex.com]
 hostname = https://www.transifex.com
 token = 
-username = <ユーザー名>
-password = <パスワード>
+username = api
+password = <TX_TOKEN>
 ```
 
 ## 前最新バージョンの作業
