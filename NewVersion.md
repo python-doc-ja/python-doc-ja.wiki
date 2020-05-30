@@ -243,9 +243,7 @@ $ git add scripts README.md # 残すものは個別に追加
 ```
 
 ### 用語集 (glossary) の共有
-TransifexのDashboardから
-   Python 3.6 > Languages > (右上の方にある) Glossary > Manage glossaries
-と進む。
+右上の「Python document transla...」から「Organazation Settings」メニュー > 左のパネルの「Glossary」と移動する。
 「Python-36〜」という名前のglossaryが作成されているが、訳語のブレを防ぐために過去のglossary「python_2017-02-21 (English)」にプロジェクトを追加する。「Python-36〜」という名前のglossaryからは削除しておく。
 
 ### CI 設定の新バージョン対応
