@@ -314,8 +314,6 @@ username = api
 ```
 
 [[秘密鍵の取り扱い|TranslationWorkflow#秘密鍵の取り扱い]] を参照し、秘密鍵を暗号化したファイルを作成します。
-秘密鍵を暗号化するときに使用した「鍵」と「初期ベクトル」は Travis CI プロジェクトに、
-`encryption_37_K` 変数および `encryption_37_iv` として登録してください。
 
 **注意:** 暗号化していない秘密鍵の値を含んだファイルをレポジトリに push しないよう注意してください。
 過ってレポジトリに commit しないように `.gitignore` ファイルに記載しておきましょう。
@@ -333,6 +331,13 @@ $ git add .gitignore README.md secrets_3.7.tar.enc .travis.yml
 $ git commit -m 'Create branch 3.7'
 $ git push --set-upstream origin 3.7
 ```
+
+python-docs-ja レポジトリに 3.7 ブランチが作られていない時点では、
+Travis CIへの環境変数の登録で 3.7 ブランチを指定できないので敢えて登録しておきません。
+
+当然、Travis CIのビルドに失敗するので、「鍵」と「初期ベクトル」を登録して再度実行します。
+秘密鍵を暗号化するときに使用した「鍵」と「初期ベクトル」は Travis CI プロジェクトに、
+`encryption_37_K` 変数および `encryption_37_iv` として登録してください。
 
 初回のビルドでジョブが正常終了することを見届けたら、
 3.7 ブランチを cron job に登録し、 python-docs-ja のデフォルトブランチを 3.7 に設定して、
