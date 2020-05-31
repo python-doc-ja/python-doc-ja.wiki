@@ -305,11 +305,11 @@ cpython-doc-catalog レポジトリと python-docs-ja レポジトリへ push �
 この鍵をそれぞれのレポジトリの Deploy key として登録します。
 Transifex で Python 3.7 プロジェクト用の API Token を生成し、 `~/.transifexrc` に次のように設定します。
 
-```
+```ini
 [https://www.transifex.com]
+api_hostname = https://api.transifex.com
 hostname = https://www.transifex.com
-password = <API Token>
-token = 
+password = <TX_TOKEN>
 username = api
 ```
 
