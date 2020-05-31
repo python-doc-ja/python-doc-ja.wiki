@@ -263,6 +263,8 @@ python-docs-ja レポジトリでは Travis CI の設定ファイルも管理し
 - scripts ディレクトリ以下のファイル
   - ファイル名
   - ファイルに含まれる openssl コマンドのオプションにある2つの変数名
+- GitHub Actionsの設定ファイル
+  - on.pull_request.branches に設定されているバージョン名
 
 で、次のように修正します。
 (環境変数 `TRANSIFEX_PROJECT` の値を `python-newest` にしているのに注意してください。)
@@ -297,6 +299,17 @@ scripts/push/prepare-build_3.6 → scripts/push/prepare-build_3.7
 ```
 ...
 openssl aes-256-cbc -K ${encryption_37_K} -iv ${encryption_37_iv} -in "${BASEDIR}/python-docs-ja/secrets_${DOCS_BRANCH}.tar.enc" -out ~/secrets_${DOCS_BRANCH}.tar -d
+...
+```
+
+.github/workflows/...yml
+```
+name: XXX
+
+on:
+  pull_request:
+    branches: [ "3.7" ]
+    types:
 ...
 ```
 
