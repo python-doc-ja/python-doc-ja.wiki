@@ -1,11 +1,11 @@
 # 新バージョン対応
 
-メジャーバージョンまたはマイナーバージョンが上がった新バージョン (執筆時点では 3.7) が出たときに行う作業です。
+メジャーバージョンまたはマイナーバージョンが上がった新バージョン (執筆時点では 3.10) のベータ版が出たときに行う作業です。
 新バージョンがリリースされるときまでに、以下に書かれている作業が完了していることが望ましいです。
 新バージョンのブランチが切られたときからリリースされるまでの数カ月の間で作業をしましょう。
 
-以下では 3.7 のリリースに伴う作業を例とします。それ以外のバージョンでは適宜読み替えてください。
-新バージョンが出たことにより、最新ではなくなったバージョン (3.7 が出たときの 3.6 のこと) を「前最新バージョン」と呼ぶことにします。
+以下では 3.10 のリリースに伴う作業を例とします。それ以外のバージョンでは適宜読み替えてください。
+新バージョンが出たことにより、最新ではなくなったバージョン (3.10 が出たときの 3.9 のこと) を「前最新バージョン」と呼ぶことにします。
 
 ## 事前調整
 
@@ -52,25 +52,25 @@ python-docs-ja
 ブランチ構成は次の通りです。
 
 * https://github.com/python/cpython.git # 本家のレポジトリ
-  * master # 最新の開発バージョン
-  * 3.7
-  * 3.6
-  * 2.7
+  * main # 最新の開発バージョン
+  * 3.10
+  * 3.9
+  * ~2.7~
 * https://github.com/python-doc-ja/cpython-doc-catalog.git # 原文と翻訳テンプレートファイルを管理するレポジトリ
-  * catalog-3.7 # cpython の 3.7 ブランチから分岐したブランチ
-  * catalog-3.6 # cpython の 3.6 ブランチから分岐したブランチ
-  * catalog-2.7 # cpython の 2.7 ブランチから分岐したブランチ
+  * catalog-3.10 # cpython の 3.7 ブランチから分岐したブランチ
+  * catalog-3.9 # cpython の 3.6 ブランチから分岐したブランチ
+  * ~catalog-2.7 # cpython の 2.7 ブランチから分岐したブランチ~
 
-Python 3.7 の beta 版が出るタイミングで本家のレポジトリの master から新たに 3.7 ブランチが切られ、
-master ブランチは次のバージョンの開発に移ります。
+Python 3.10 の beta 版が出るタイミングで本家のレポジトリの main から新たに 3.10 ブランチが切られ、
+main ブランチは次のバージョンの開発に移ります。
 
-それを受けて cpython-doc-catalog レポジトリで catalog-3.7 ブランチを新たに作成します。
+それを受けて cpython-doc-catalog レポジトリで catalog-3.10 ブランチを新たに作成します。
 
 ### Transifex のプロジェクト構成
 
 翻訳を管理するサービスは Transifex を使っています。
 Transifex はプロジェクトという単位で翻訳を管理し、
-Transifex のプロジェクトが Python のマイナーバージョン (Python 3.6 など) に対応しています。
+Transifex のプロジェクトが Python のマイナーバージョン (Python 3.9 など) に対応しています。
 
 * プロジェクト名：Python (プロジェクト URL: python-newest)
   * 最新の Python ドキュメントの翻訳管理
@@ -85,9 +85,9 @@ Transifex のプロジェクトが Python のマイナーバージョン (Python
 ブランチ構成は次の通りです。
 
 * https://github.com/python/python-docs-ja.git # 翻訳ファイルを管理するレポジトリ
-  * 3.7
-  * 3.6
-  * 2.7
+  * 3.10
+  * 3.9
+  * ~2.7~
 
 この構成要素それぞれで順次新バージョン対応を行っていきます。
 
@@ -117,14 +117,14 @@ username = api
 Transifex のプロジェクト名と、それに対応する Python バージョンを括弧で括って表記します。
 
 ```
-# Python 3.7 の翻訳を開始する場合
-Python     (3.6) -> Python     (3.7) ※ 最新バージョン用
-                 -> Python 3.6 (3.6) ※ 新規作成
-Python 3.5 (3.5) -> Python 3.5 (3.5)
-Python 2.7 (2.7) -> Python 2.7 (2.7)
+# Python 3.10 の翻訳を開始する場合
+(新規作成)        -> Python     (3.10) ※ 最新バージョン用
+Python           -> Python 3.9 (3.9) ※ 新規作成
+~Python 3.5 (3.5) -> Python 3.5 (3.5)~ ※ 対象外バージョン
+~Python 2.7 (2.7) -> Python 2.7 (2.7)~ ※ 対象外バージョン
 ```
 
-最新より1つ古いバージョンの 3.6 用の Transifex プロジェクトを作成します。
+最新バージョンの 3.10 用の Transifex プロジェクトを作成します。
 2017/02/17時点で、翻訳プロジェクトに様々な言語が登録されるようになっているため、プロジェクトの URL 設定は python-36 のような言語に依存しないプロジェクト名にしています。
 プロジェクトの Settings メニューにある細かい設定は他のプロジェクトの設定などを参考にしてください。
 
@@ -135,17 +135,17 @@ ref. https://docs.transifex.com/setup/translation-memory/enabling-autofill
 
 ### 原文と訳文のアップロード
 
-新たに作成した python-36 プロジェクトの中身が空なので、翻訳テンプレートファイルと翻訳ファイルをアップロードします。
+新たに作成した python プロジェクトの中身が空なので、翻訳テンプレートファイルと翻訳ファイルをアップロードします。
 
-まずは cpython-doc-catalog レポジトリの catalog-3.6 ブランチと
-python-docs-ja レポジトリの 3.6 ブランチを手元に clone し、次のような構成を作ります。
+まずは cpython-doc-catalog レポジトリの catalog-3.10 ブランチと
+python-docs-ja レポジトリの 3.10 ブランチを手元に clone し、次のような構成を作ります。
 
 ```
-cpython-doc-catalog # cpython-doc-catalog の catalog-3.6 ブランチを clone
+cpython-doc-catalog # cpython-doc-catalog の catalog-3.10 ブランチを clone
   `- Doc/
        `- locales/
             `- .tx/config
-            `- ja/LC_MESSAGES/ # python-docs-ja の 3.6 ブランチを clone
+            `- ja/LC_MESSAGES/ # python-docs-ja の 3.10 ブランチを clone
                  `- about.po
                  ...
 ```
@@ -154,18 +154,18 @@ cpython-doc-catalog # cpython-doc-catalog の catalog-3.6 ブランチを clone
 訳文のアップロードに失敗する (Transifex client 0.13.3 で確認) ので直接 clone する。
 
 ```
-$ git clone --branch catalog-3.6 https://github.com/python-doc-ja/cpython-doc-catalog.git
+$ git clone --branch catalog-3.10 https://github.com/python-doc-ja/cpython-doc-catalog.git
 $ cd cpython-doc-catalog/Doc/locales/ja
-$ git clone --branch 3.6 https://github.com/python/python-docs-ja.git LC_MESSAGES
+$ git clone --branch 3.10 https://github.com/python/python-docs-ja.git LC_MESSAGES
 ```
 
-Transifex のプロジェクト設定ファイルである `.tx/config` を python-36 プロジェクト用に作り直します。
+Transifex のプロジェクト設定ファイルである `.tx/config` を python プロジェクト用に作り直します。
 
 ```
 $ cd ${BASEDIR}/cpython-doc-catalog/Doc/locales
 $ rm -rf .tx
 $ sphinx-intl create-txconfig
-$ sphinx-intl update-txconfig-resources --transifex-project-name=python-36 --locale-dir . --pot-dir pot
+$ sphinx-intl update-txconfig-resources --transifex-project-name=python-newest --locale-dir . --pot-dir pot
 ```
 
 設定ファイルが作成できたら原文をアップロードします。
@@ -190,19 +190,19 @@ $ tx push -t -lja --force --no-interactive --parallel
 
 前最新バージョンの Travis CI 設定を変更します。
 
-python-docs-ja の 3.6 ブランチにある .travis.yml に設定されている環境変数 `TRANSIFEX_PROJECT` の値を次のように修正します。
+python-docs-ja の 3.9 ブランチにある .travis.yml に設定されている環境変数 `TRANSIFEX_PROJECT` の値を次のように修正します。
 
 ```yaml
 env:
   global:
     # branch name of python-docs-ja repository
-    - DOCS_BRANCH=3.6
+    - DOCS_BRANCH=3.9
     # branch name of cpython repository
-    - CPYTHON_BRANCH=3.6
+    - CPYTHON_BRANCH=3.9
     # branch name of cpython-doc-catalog repository
-    - CATALOG_BRANCH=catalog-3.6
+    - CATALOG_BRANCH=catalog-3.9
     # Transifex project name
-    - TRANSIFEX_PROJECT=python-36
+    - TRANSIFEX_PROJECT=python-39
 ```
 
 `.travis.yml` の修正を push することで Continuous Delivery のジョブが動きます。
@@ -212,17 +212,17 @@ env:
 
 ### 原文の新バージョン対応
 
-cpython-doc-catalog レポジトリにブランチ 3.7 から分岐した catalog-3.7 ブランチを作ります。
+cpython-doc-catalog レポジトリにブランチ 3.10 から分岐した catalog-3.10 ブランチを作ります。
 
 ```
 $ git clone https://github.com/python-doc-ja/cpython-doc-catalog.git
 $ cd cpython-doc-catalog
 $ git remote add upstream https://github.com/python/cpython.git
 $ git fetch upstream
-$ git checkout -t upstream/3.7
-$ git checkout -b catalog-3.7
-$ git commit --allow-empty -m 'Create branch catalog-3.7'
-$ git push --set-upstream origin catalog-3.7
+$ git checkout -t upstream/3.10
+$ git checkout -b catalog-3.10
+$ git commit --allow-empty -m 'Create branch catalog-3.10'
+$ git push --set-upstream origin catalog-3.10
 ```
 
 **注意:** Transifex のプロジェクト設定ファイルである `.tx/config` は Continuous Delivery の処理で作成されるので、
@@ -236,22 +236,22 @@ $ git push --set-upstream origin catalog-3.7
 訳文のブランチは他のブランチと関係を持たない形で作成します。
 
 ```
-$ git clone --branch 3.6 https://github.com/python/python-docs-ja
+$ git clone --branch 3.9 https://github.com/python/python-docs-ja
 $ cd python-docs-ja
-$ git checkout --orphan 3.7
+$ git checkout --orphan 3.10
 $ git rm --cached -r *      # ドットファイル以外の全てのファイルをいったん削除
 $ git add scripts README.md # 残すものは個別に追加
 ```
 
 ### 用語集 (glossary) の共有
 右上の「Python document transla...」から「Organazation Settings」メニュー > 左のパネルの「Glossary」と移動する。
-「Python-36〜」という名前のglossaryが作成されているが、訳語のブレを防ぐために過去のglossary「python_2017-02-21 (English)」にプロジェクトを追加する。「Python-36〜」という名前のglossaryからは削除しておく。
+訳語のブレを防ぐために既存のglossary「python_global (English)」にプロジェクトを追加する。
 
 ### CI 設定の新バージョン対応
 
 python-docs-ja レポジトリでは Travis CI の設定ファイルも管理しています。
 
-さきほどのコマンドを実行したなら、3.6 ブランチのビルド用のファイル群が残っているはずなので、これらを修正して 3.7 用にします。
+さきほどのコマンドを実行したなら、3.9 ブランチのビルド用のファイル群が残っているはずなので、これらを修正して 3.10 用にします。
 
 ~2018/04/01 時点で、修正すべき箇所は4つの環境変数、ビルド対象のブランチ名、 openssl コマンドのオプションにある2つの変数名で、次のように修正します。~
 
@@ -274,15 +274,15 @@ python-docs-ja レポジトリでは Travis CI の設定ファイルも管理し
 ...
 branches:
   only:
-  - 3.7
+  - 3.10
 env:
   global:
     # branch name of python-docs-ja repository
-    - DOCS_BRANCH=3.7
+    - DOCS_BRANCH=3.10
     # branch name of cpython repository
-    - CPYTHON_BRANCH=3.7
+    - CPYTHON_BRANCH=3.10
     # branch name of cpython-doc-catalog repository
-    - CATALOG_BRANCH=catalog-3.7
+    - CATALOG_BRANCH=catalog-3.10
     # Transifex project name
     - TRANSIFEX_PROJECT=python-newest
 ...
@@ -291,14 +291,14 @@ env:
 scripts/push/main.sh
 ```
 ...
-bash ${TRAVIS_BUILD_DIR}/scripts/${build_type}/prepare-build_3.7
+bash ${TRAVIS_BUILD_DIR}/scripts/${build_type}/prepare-build_3.10
 ...
 ```
 
-scripts/push/prepare-build_3.6 → scripts/push/prepare-build_3.7
+scripts/push/prepare-build_3.9 → scripts/push/prepare-build_3.10
 ```
 ...
-openssl aes-256-cbc -K ${encryption_37_K} -iv ${encryption_37_iv} -in "${BASEDIR}/python-docs-ja/secrets_${DOCS_BRANCH}.tar.enc" -out ~/secrets_${DOCS_BRANCH}.tar -d
+openssl aes-256-cbc -K ${encryption_310_K} -iv ${encryption_310_iv} -in "${BASEDIR}/python-docs-ja/secrets_${DOCS_BRANCH}.tar.enc" -out ~/secrets_${DOCS_BRANCH}.tar -d
 ...
 ```
 
@@ -314,9 +314,9 @@ on:
 ```
 
 cpython-doc-catalog レポジトリと python-docs-ja レポジトリへ push するのに使う SSH 鍵を、
-それぞれ `cpython-doc-catalog_catalog-3.7` 、 `python-docs-ja_3.7` という名前で作成します。
+それぞれ `cpython-doc-catalog_catalog-3.10` 、 `python-docs-ja_3.10` という名前で作成します。
 この鍵をそれぞれのレポジトリの Deploy key として登録します。
-Transifex で Python 3.7 プロジェクト用の API Token を生成し、 `~/.transifexrc` に次のように設定します。
+Transifex で Python 3.10 プロジェクト用の API Token を生成し、 `~/.transifexrc` に次のように設定します。
 
 ```ini
 [https://www.transifex.com]
@@ -338,20 +338,20 @@ username = api
 ```
 $ emacs .gitignore
 $ cat .gitignore
-## => secrets_3.7.tar
+## => secrets_3.10.tar
 $ emacs README.md # 適宜修正
-$ git add .gitignore README.md secrets_3.7.tar.enc .travis.yml
-$ git commit -m 'Create branch 3.7'
-$ git push --set-upstream origin 3.7
+$ git add .gitignore README.md secrets_3.10.tar.enc .travis.yml
+$ git commit -m 'Create branch 3.10'
+$ git push --set-upstream origin 3.10
 ```
 
-python-docs-ja レポジトリに 3.7 ブランチが作られていない時点では、
-Travis CIへの環境変数の登録で 3.7 ブランチを指定できないので敢えて登録しておきません。
+python-docs-ja レポジトリに 3.10 ブランチが作られていない時点では、
+Travis CIへの環境変数の登録で 3.10 ブランチを指定できないので敢えて登録しておきません。
 
 当然、Travis CIのビルドに失敗するので、「鍵」と「初期ベクトル」を登録して再度実行します。
 秘密鍵を暗号化するときに使用した「鍵」と「初期ベクトル」は Travis CI プロジェクトに、
-`encryption_37_K` 変数および `encryption_37_iv` として登録してください。
+`encryption_310_K` 変数および `encryption_310_iv` として登録してください。
 
 初回のビルドでジョブが正常終了することを見届けたら、
-3.7 ブランチを cron job に登録し、 python-docs-ja のデフォルトブランチを 3.7 に設定します。
+3.10 ブランチを cron job に登録し、 python-docs-ja のデフォルトブランチを 3.10 に設定します。
 最後に、Travis CIのCron Jobsの設定をしたら、最新バージョンに対する対応は完了です。
