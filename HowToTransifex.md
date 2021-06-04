@@ -1,5 +1,15 @@
 ## 翻訳手順 ##
 
+作業の手順はおおまかに次の通りです
+
+1. 翻訳作業環境を選ぶ
+1. 翻訳作業に必要な知識に目を通す
+1. Transifexで翻訳する
+
+これ以降の作業は CI で行われ、人の手は不要です。
+
+## 作業環境ごとの作業 ##
+
 ### ブラウザ上で作業する ###
 
 Transifex にログイン後、Python プロジェクトの [Languages > Japanese](https://www.transifex.com/python-doc/python-newest/language/ja/) を開いて、翻訳したいファイルを探します。ファイル名は、URLのパスの / が -- に置換されたものになります。
@@ -14,10 +24,6 @@ Transifex にログイン後、Python プロジェクトの [Languages > Japanes
 
 **提案** も確認してください。とくに原文にマークアップのみの修正が入った場合など、一度翻訳した文章がほぼそのままちょっと変わっただけの場合、もとの翻訳文が **提案** に表示されるので、翻訳文の右下にある「使用する」マークをクリックしてから、原文の違いを翻訳文に反映させてください。
 
-### コマンドラインクライアントで作業する ###
-
-[コマンドラインクライアント](http://help.transifex.com/features/client/) も利用できます。
-
 ### エディタで作業する ###
 
 自分の使い慣れたエディタで作業することもできます。
@@ -31,7 +37,9 @@ Emacs の po-mode のように po ファイル専用の編集ツールもあり�
 
 翻訳が進んだら再度 Python プロジェクトの [Languages > Japanese](https://www.transifex.com/python-doc/python-newest/language/ja/)から翻訳したファイルを選び、 **ファイルをアップロード** リンクでファイルをアップロードします。
 
-## 翻訳の形式について ##
+## 翻訳作業に必要な知識 ##
+
+### 翻訳の形式について ###
 
 Python のドキュメントのマークアップには、 docutils プロジェクトによって開発された reStructuredText を、
 独自のディレクティブで拡張して利用しています。
@@ -39,7 +47,3 @@ Python のドキュメントのマークアップには、 docutils プロジェ
 
 reST の [インラインマークアップ](https://www.sphinx-doc.org/ja/master/usage/restructuredtext/basics.html#inline-markup) を参照してください。
 
-## Web UI の翻訳画面が正常に表示されない場合 ##
-
-ページの左下に言語を選択できるドロップダウンリストがあるので、
-そこで English を選択してください。
