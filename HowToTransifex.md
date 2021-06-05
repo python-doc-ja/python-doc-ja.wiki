@@ -59,7 +59,9 @@ Emacs の po-mode のように po ファイル専用の編集ツールもあり�
   * 広い語彙を持っていると、適切な訳語が作れます
     * 本を読んでると有利かも
 * reStructuredText
-  * [インラインマークアップ](https://www.sphinx-doc.org/ja/master/usage/restructuredtext/basics.html#inline-markup) を参照してください。
+  * [インラインマークアップ](https://www.sphinx-doc.org/ja/master/usage/restructuredtext/basics.html#inline-markup) を参照してください
+* 「この文は正確に翻訳できる自信がない」と思った場合は翻訳はせず、プロジェクトチームで相談しましょう
+  * 嘘の訳文を載せるよりは、原文そのままを選びましょう
 
 ### 翻訳の形式について ###
 
