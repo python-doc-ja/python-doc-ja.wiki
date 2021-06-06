@@ -57,8 +57,8 @@ python-docs-ja
   * 3.9
   * ~2.7~
 * https://github.com/python-doc-ja/cpython-doc-catalog.git # 原文と翻訳テンプレートファイルを管理するレポジトリ
-  * catalog-3.10 # cpython の 3.7 ブランチから分岐したブランチ
-  * catalog-3.9 # cpython の 3.6 ブランチから分岐したブランチ
+  * catalog-3.10 # cpython の 3.10 ブランチから分岐したブランチ
+  * catalog-3.9 # cpython の 3.9 ブランチから分岐したブランチ
   * ~catalog-2.7 # cpython の 2.7 ブランチから分岐したブランチ~
 
 Python 3.10 の beta 版が出るタイミングで本家のレポジトリの main から新たに 3.10 ブランチが切られ、
