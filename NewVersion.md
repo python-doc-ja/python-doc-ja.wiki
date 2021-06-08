@@ -152,9 +152,9 @@ cpython-doc-catalog # cpython-doc-catalog の catalog-3.10 ブランチを clone
 訳文のアップロードに失敗する (Transifex client 0.13.3 で確認) ので直接 clone する。
 
 ```
-$ git clone --branch catalog-3.10 https://github.com/python-doc-ja/cpython-doc-catalog.git
+$ git clone --branch catalog-3.10 git@github.com:python/python-docs-ja.git
 $ cd cpython-doc-catalog/Doc/locales/ja
-$ git clone --branch 3.10 https://github.com/python/python-docs-ja.git LC_MESSAGES
+$ git clone --branch 3.10 git@github.com:python/python-docs-ja.git LC_MESSAGES
 ```
 
 Transifex のプロジェクト設定ファイルである `.tx/config` を python プロジェクト用に作り直します。
