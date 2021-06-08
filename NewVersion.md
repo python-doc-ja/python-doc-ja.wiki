@@ -233,7 +233,7 @@ $ git push --set-upstream origin catalog-3.10
 訳文のブランチは他のブランチと関係を持たない形で作成します。
 
 ```
-$ git clone --branch 3.9 https://github.com/python/python-docs-ja
+$ git clone --branch 3.9 git@github.com:python/python-docs-ja.git
 $ cd python-docs-ja
 $ git checkout --orphan 3.10
 $ git rm --cached -r *      # ドットファイル以外の全てのファイルをいったん削除
