@@ -215,10 +215,9 @@ cpython-doc-catalog レポジトリにブランチ 3.10 から分岐した catal
 ```
 $ git clone https://github.com/python-doc-ja/cpython-doc-catalog.git
 $ cd cpython-doc-catalog
-$ git remote add upstream https://github.com/python/cpython.git
+$ git remote add upstream git@github.com:python/cpython.git
 $ git fetch upstream
-$ git checkout -t upstream/3.10
-$ git checkout -b catalog-3.10
+$ git switch -c catalog-3.10 -t upstream/3.10
 $ git commit --allow-empty -m 'Create branch catalog-3.10'
 $ git push --set-upstream origin catalog-3.10
 ```
