@@ -235,7 +235,7 @@ $ git push --set-upstream origin catalog-3.10
 ```
 $ git clone --branch 3.9 git@github.com:python/python-docs-ja.git
 $ cd python-docs-ja
-$ git checkout --orphan 3.10
+$ git switch --orphan -c 3.10
 $ git rm --cached -r *      # ドットファイル以外の全てのファイルをいったん削除
 $ git add scripts README.md # 残すものは個別に追加
 ```
