@@ -213,7 +213,7 @@ env:
 cpython-doc-catalog レポジトリにブランチ 3.10 から分岐した catalog-3.10 ブランチを作ります。
 
 ```
-$ git clone https://github.com/python-doc-ja/cpython-doc-catalog.git
+$ git clone git@github.com:python-doc-ja/cpython-doc-catalog.git
 $ cd cpython-doc-catalog
 $ git remote add upstream git@github.com:python/cpython.git
 $ git fetch upstream
