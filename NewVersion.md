@@ -1,6 +1,6 @@
 # 新バージョン対応
 
-メジャーバージョンまたはマイナーバージョンが上がった新バージョン (執筆時点では 3.10) のベータ版が出たときに行う作業です。
+ここでは、メジャーバージョンまたはマイナーバージョンが上がった新バージョン (執筆時点では 3.10) のベータ版が出たときにどんな作業を行うかを説明します。
 新バージョンがリリースされるときまでに、以下に書かれている作業が完了していることが望ましいです。
 新バージョンのブランチが切られたときからリリースされるまでの数カ月の間で作業をしましょう。
 
@@ -14,7 +14,7 @@ Transifex の設定を修正する前に [Doc-SIG](https://mail.python.org/mailm
 Transifex の [Announce](https://docs.transifex.com/teams/announcements-and-discussions) 機能を使い
 必要な連絡を行うこと。
 
-## 構成要素
+## レポジトリベースの構成要素
 
 翻訳プラットフォームは次の要素から構成されています。
 
@@ -70,11 +70,12 @@ main ブランチは次のバージョンの開発に移ります。
 
 翻訳を管理するサービスは Transifex を使っています。
 Transifex はプロジェクトという単位で翻訳を管理し、
-Transifex のプロジェクトが Python のマイナーバージョン (Python 3.9 など) に対応しています。
+Transifex のプロジェクト名にある数値（例: Python 3.9 の 「3.9」）が Python のマイナーバージョン (例: Python 3.9) に対応しています。
 
 * プロジェクト名：Python (プロジェクト URL: python-newest)
   * 最新の Python ドキュメントの翻訳管理
   * 最新バージョンは常にこのプロジェクト
+
 * プロジェクト名：Python x.y (プロジェクト URL: python-xy)
   * バージョン x.y の Python ドキュメントの翻訳管理
   * 最新以外のバージョンはこのプロジェクト
@@ -100,6 +101,8 @@ $ pip install transifex-client sphinx-intl
 ```
 
 Transifex のアカウント情報を `~/.transifexrc` に記入します。
+`<TX_TOKEN>` は右上のユーザーアイコンから [User settings](https://www.transifex.com/user/settings/) に進み、
+[API token](https://www.transifex.com/user/settings/api/) をクリックして token を取得します。
 
 ```ini
 [https://www.transifex.com]
