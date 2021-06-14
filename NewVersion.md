@@ -249,7 +249,7 @@ $ git add scripts README.md # 残すものは個別に追加
 右上の「Python document transla...」から「Organazation Settings」メニュー > 左のパネルの「Glossary」と移動する。
 訳語のブレを防ぐために既存のglossary「python_global (English)」にプロジェクトを追加する。
 
-### CI 設定の新バージョン対応
+### CD 設定の新バージョン対応
 
 python-docs-ja レポジトリでは Travis CI の設定ファイルも管理しています。
 
