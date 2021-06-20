@@ -112,6 +112,50 @@ password = <TX_TOKEN>
 username = api
 ```
 
+### 秘密鍵の取り扱い
+
+GitHub への push は ssh 経由で [Deploy key](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys) の仕組みを利用する。
+(Travis CI で GitHub の Private Access Token がログに表示されてしまったことがあるため。)
+そのため Deploy key 用の秘密鍵を CI のビルド環境へ送り込む必要がある。
+
+Transifex プロジェクトへの pull/push では API Token を設定した .transifexrc ファイルを使用する。
+この .transifexrc ファイルは内容を知られること無く CI のビルド環境へ送り込む必要がある。
+
+これらの秘匿すべきファイルをビルド環境へ送り込むために、[openssl](https://docs.travis-ci.com/user/encrypting-files/#Using-OpenSSL) コマンドを使用する。
+
+鍵ファイル名の末尾に使用するブランチを追記しておき、問題が起きたときの対処の範囲を狭めておく。
+.transifexrc はファイル名が決められているため、ファイルの内容の編集で対応する。
+
+ちなみに、[travis encrypt-file](https://docs.travis-ci.com/user/encrypting-files/#Encrypting-multiple-files) は1つのレポジトリに対して1組の鍵しか設定できないため、Python バージョンごとにブランチがある python-docs-ja には向いていない。
+そのため openssl コマンドによる暗号化を選択している。
+
+openssl コマンドで必要となる鍵 (64桁の16進文字列) と初期ベクトル (64桁の16進文字列) は何かしらの方法で暗号論的に安全なものを生成する。
+例えば、次のコマンドで生成する。
+
+```bash
+hexdump -n 16 -e '4/4 "%08X" 1 "\n"' /dev/random
+```
+
+以下は Python 3.10 での暗号化ファイルの作成例。
+鍵と初期ベクトルは Travis CI の環境変数として保存しておく。
+(Travis CI の環境変数はログに出力されず、プルリクエストでは利用できなくなっているため、
+秘匿情報を保存するのに使える。)
+
+```bash
+tar -cf secrets_3.10.tar .transifexrc .ssh/python-docs-ja_3.10 .ssh/cpython-doc-catalog_catalog-3.10
+openssl aes-256-cbc -K ${鍵} -iv ${初期ベクトル} -in secrets_3.10.tar -out secrets_3.10.tar.enc
+mv secrets_3.10.tar.enc .../python-docs-ja/
+```
+
+secrets_3.10.tar.enc を commit して準備は完了。
+
+復号コマンドは次の通りで、これは `.travis.yml` の手順に含めておく。
+*注意:* 過って push してしまうのを防ぐため `secrets_3.10.tar` を CI 環境のローカルレポジトリ内に出力しないこと。
+
+```bash
+openssl aes-256-cbc -K ${鍵} -iv ${初期ベクトル} -in /path/to/secrets_3.10.tar.enc -out ~/secrets_3.10.tar -d
+```
+
 ## 前最新バージョンの作業
 
 ### Transifex の前最新バージョン用プロジェクトの作成
@@ -328,7 +372,7 @@ password = <TX_TOKEN>
 username = api
 ```
 
-[[秘密鍵の取り扱い|TranslationWorkflow#秘密鍵の取り扱い]] を参照し、秘密鍵を暗号化したファイルを作成します。
+[[秘密鍵の取り扱い|#秘密鍵の取り扱い]] を参照し、秘密鍵を暗号化したファイルを作成します。
 
 **注意:** 暗号化していない秘密鍵の値を含んだファイルをレポジトリに push しないよう注意してください。
 過ってレポジトリに commit しないように `.gitignore` ファイルに記載しておきましょう。
