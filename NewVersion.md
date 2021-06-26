@@ -206,17 +206,20 @@ env:
 
 ### 原文と訳文のアップロード
 
-新たに作成した python プロジェクトの中身が空なので、翻訳テンプレートファイルと翻訳ファイルをアップロードします。
+新たに作成した python プロジェクトの中身が空なので、翻訳テンプレートファイルをアップロードします。
 
-まずは cpython-doc-catalog レポジトリの catalog-3.10 ブランチと
-python-docs-ja レポジトリの 3.10 ブランチを手元に clone し、次のような構成を作ります。
+まずは `cpython-doc-catalog` レポジトリの `master` ブランチ（既存のブランチであれば何でも良い）を clone し、
+`python/cpython` レポジトリの `3.10` ブランチから、 `cpython-doc-catalog` レポジトリに `catalog-3.10` ブランチを作成します。
+
+次に `python-docs-ja` レポジトリを `cpython-doc-catalog/Doc/locales/ja/LC_MESSAGES` に clone し,
+orphan ブランチとして `3.10` ブランチを作成し,次のような構成を作ります。
 
 ```
-cpython-doc-catalog # cpython-doc-catalog の catalog-3.10 ブランチを clone
+cpython-doc-catalog # cpython-doc-catalog の catalog-3.10 ブランチを作成しておく
   `- Doc/
        `- locales/
             `- .tx/config
-            `- ja/LC_MESSAGES/ # python-docs-ja の 3.10 ブランチを clone
+            `- ja/LC_MESSAGES/ # python-docs-ja の 3.10 ブランチを作成しておく
                  `- about.po
                  ...
 ```
@@ -256,9 +259,6 @@ $ tx push -t -lja --force --no-interactive --parallel
 
 **注意:** `.tx/config` の変更は cpython-doc-catalog レポジトリに push しないでください。
 `.tx/config` は Continuous Delivery のジョブで更新されます。
-
-
-## 新バージョンの作業
 
 ### 原文の新バージョン対応
 
