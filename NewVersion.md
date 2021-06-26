@@ -228,7 +228,9 @@ cpython-doc-catalog # cpython-doc-catalog の catalog-3.10 ブランチを作成
 訳文のアップロードに失敗する (Transifex client 0.13.3 で確認) ので直接 clone する。
 
 ```
-$ git clone --branch catalog-3.10 git@github.com:python-doc-ja/cpython-doc-catalog.git
+$ git clone --branch master git@github.com:python-doc-ja/cpython-doc-catalog.git
+$ git remote add upstream git@github.com:python/cpython.git
+$ git switch -t upstream/3.10 -c catalog-3.10
 $ cd cpython-doc-catalog/Doc/locales/ja
 $ git clone --branch 3.10 git@github.com:python/python-docs-ja.git LC_MESSAGES
 ```
