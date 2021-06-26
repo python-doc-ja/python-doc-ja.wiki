@@ -180,6 +180,30 @@ Transifex のプロジェクト名と、それに対応する Python バージ�
 
 ref. https://docs.transifex.com/setup/translation-memory/enabling-autofill
 
+### 前最新バージョンの Continuous Delivery 設定変更
+
+前最新バージョンの Travis CI 設定を変更します。
+
+python-docs-ja の 3.9 ブランチにある .travis.yml に設定されている環境変数 `TRANSIFEX_PROJECT` の値を次のように修正します。
+
+```yaml
+env:
+  global:
+    # branch name of python-docs-ja repository
+    - DOCS_BRANCH=3.9
+    # branch name of cpython repository
+    - CPYTHON_BRANCH=3.9
+    # branch name of cpython-doc-catalog repository
+    - CATALOG_BRANCH=catalog-3.9
+    # Transifex project name
+    - TRANSIFEX_PROJECT=python-39
+```
+
+`.travis.yml` の修正を push することで Continuous Delivery のジョブが動きます。
+正常終了することを見届けて、前最新バージョンに対する対応は完了です。
+
+##最新バージョンの作業
+
 ### 原文と訳文のアップロード
 
 新たに作成した python プロジェクトの中身が空なので、翻訳テンプレートファイルと翻訳ファイルをアップロードします。
@@ -233,27 +257,6 @@ $ tx push -t -lja --force --no-interactive --parallel
 **注意:** `.tx/config` の変更は cpython-doc-catalog レポジトリに push しないでください。
 `.tx/config` は Continuous Delivery のジョブで更新されます。
 
-## 前最新バージョンの Continuous Delivery 設定変更
-
-前最新バージョンの Travis CI 設定を変更します。
-
-python-docs-ja の 3.9 ブランチにある .travis.yml に設定されている環境変数 `TRANSIFEX_PROJECT` の値を次のように修正します。
-
-```yaml
-env:
-  global:
-    # branch name of python-docs-ja repository
-    - DOCS_BRANCH=3.9
-    # branch name of cpython repository
-    - CPYTHON_BRANCH=3.9
-    # branch name of cpython-doc-catalog repository
-    - CATALOG_BRANCH=catalog-3.9
-    # Transifex project name
-    - TRANSIFEX_PROJECT=python-39
-```
-
-`.travis.yml` の修正を push することで Continuous Delivery のジョブが動きます。
-正常終了することを見届けて、前最新バージョンに対する対応は完了です。
 
 ## 新バージョンの作業
 
