@@ -204,7 +204,7 @@ env:
 
 ## 新バージョンの作業
 
-### 原文と訳文のアップロード
+### 原文のアップロード
 
 新たに作成した python プロジェクトの中身が空なので、翻訳テンプレートファイルをアップロードします。
 
@@ -233,20 +233,12 @@ $ cd cpython-doc-catalog
 $ git remote add upstream git@github.com:python/cpython.git
 $ git fetch upstream 3.10
 $ git switch -c catalog-3.10
+$ git commit --allow-empty -m 'Create branch catalog-3.10'
 $ git merge upstream/3.10
 $ git push --set-upstream origin catalog-3.10
 ```
 
-```
-$ cd cpython-doc-catalog
-$ mkdir -p Doc/locales/ja
-$ cd Doc/locales/ja
-$ git clone --branch 3.9 git@github.com:python/python-docs-ja.git LC_MESSAGES
-$ cd LC_MESSAGES
-$ 
-```
-
-Transifex のプロジェクト設定ファイルである `.tx/config` を python プロジェクト用に作り直します。
+Transifex のプロジェクト設定ファイルである `.tx/config` を python プロジェクト用に作り直し、potファイルの一覧を作成します。
 
 ```
 $ cd ${BASEDIR}/cpython-doc-catalog/Doc/locales
@@ -274,6 +266,16 @@ $ tx push -t -lja --force --no-interactive --parallel
 `.tx/config` は Continuous Delivery のジョブで更新されます。
 
 ### 原文の新バージョン対応
+
+
+```
+$ cd cpython-doc-catalog
+$ mkdir -p Doc/locales/ja
+$ cd Doc/locales/ja
+$ git clone --branch 3.9 git@github.com:python/python-docs-ja.git LC_MESSAGES
+$ cd LC_MESSAGES
+$ 
+```
 
 cpython-doc-catalog レポジトリにブランチ 3.10 から分岐した catalog-3.10 ブランチを作ります。
 
