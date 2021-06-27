@@ -229,6 +229,7 @@ cpython-doc-catalog # cpython-doc-catalog の catalog-3.10 ブランチを作成
 
 ```
 $ git clone --branch master git@github.com:python-doc-ja/cpython-doc-catalog.git
+$ cd cpyton-doc-catalog
 $ git remote add upstream git@github.com:python/cpython.git
 $ git switch -t upstream/3.10 -c catalog-3.10
 
