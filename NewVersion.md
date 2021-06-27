@@ -235,9 +235,15 @@ $ git fetch upstream 3.10
 $ git switch -c catalog-3.10
 $ git merge upstream/3.10
 $ git push --set-upstream origin catalog-3.10
+```
 
-$ cd cpython-doc-catalog/Doc/locales/ja
+```
+$ cd cpython-doc-catalog
+$ mkdir -p Doc/locales/ja
+$ cd Doc/locales/ja
 $ git clone --branch 3.9 git@github.com:python/python-docs-ja.git LC_MESSAGES
+$ cd LC_MESSAGES
+$ 
 ```
 
 Transifex のプロジェクト設定ファイルである `.tx/config` を python プロジェクト用に作り直します。
