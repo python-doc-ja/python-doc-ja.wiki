@@ -253,7 +253,7 @@ $ sphinx-intl update-txconfig-resources --transifex-project-name=python-newest -
 設定ファイルが作成できたら原文をアップロードします。
 
 ```
-$ tx push --skip -s --parallel
+$ tx push -s --parallel
 ```
 
 翻訳メモリの設定が効いていることを確認するために、しばらく時間を置いた後、Transifex の画面で訳文が当たっていることを確認します。
