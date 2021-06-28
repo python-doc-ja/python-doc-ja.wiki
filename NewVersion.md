@@ -97,7 +97,7 @@ Transifex のプロジェクト名にある数値（例: Python 3.9 の 「3.9�
 まずは作業環境に必要なツールをインストールします。
 
 ```
-$ pip install transifex-client sphinx-intl
+$ pip install transifex-client sphinx-intl blurb
 ```
 
 Transifex のアカウント情報を `~/.transifexrc` に記入します。
@@ -243,14 +243,17 @@ Transifex のプロジェクト設定ファイルである `.tx/config` を pyth
 ```
 $ cd ${BASEDIR}/cpython-doc-catalog/Doc/locales
 $ rm -rf .tx
-$ sphinx-intl create-txconfig
-$ sphinx-intl update-txconfig-resources --transifex-project-name=python-newest --locale-dir . --pot-dir pot
+$ sphinx-intl create-txconfig # .tx/config の作成
+$ cd .. # Doc に移動
+$ make build ALLSPHINXOPTS="-E -b gettext -D gettext_compact=0 -d build/.doctrees . locales/pot" # pot ファイルの生成
+$ cd locales
+$ sphinx-intl update-txconfig-resources --transifex-project-name=python-newest --locale-dir . --pot-dir pot # potファイル一覧の作成
 ```
 
 設定ファイルが作成できたら原文をアップロードします。
 
 ```
-$ tx push -s --parallel
+$ tx push --skip -s --parallel
 ```
 
 翻訳メモリの設定が効いていることを確認するために、しばらく時間を置いた後、Transifex の画面で訳文が当たっていることを確認します。
