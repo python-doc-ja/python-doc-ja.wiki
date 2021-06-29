@@ -259,45 +259,10 @@ $ tx push -s --parallel
 翻訳メモリの設定が効いていることを確認するために、しばらく時間を置いた後、Transifex の画面で訳文が当たっていることを確認します。
 (いつまで待っても翻訳メモリが適用されない場合は、設定漏れが無いか [[Transifex の前最新バージョン用プロジェクトの作成|https://github.com/python-doc-ja/python-doc-ja/wiki/NewVersion/#transifex-%E3%81%AE%E5%89%8D%E6%9C%80%E6%96%B0%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E7%94%A8%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AE%E4%BD%9C%E6%88%90]] を見返してみてください。)
 
-最後に最新の訳文をアップロードして Transifex に対しての作業は完了です。
-
-```
-$ tx push -t -lja --force --no-interactive --parallel
-```
-
 **注意:** `.tx/config` の変更は cpython-doc-catalog レポジトリに push しないでください。
 `.tx/config` は Continuous Delivery のジョブで更新されます。
 
-### 原文の新バージョン対応
-
-
-```
-$ cd cpython-doc-catalog
-$ mkdir -p Doc/locales/ja
-$ cd Doc/locales/ja
-$ git clone --branch 3.9 git@github.com:python/python-docs-ja.git LC_MESSAGES
-$ cd LC_MESSAGES
-$ 
-```
-
-cpython-doc-catalog レポジトリにブランチ 3.10 から分岐した catalog-3.10 ブランチを作ります。
-
-```
-$ git clone git@github.com:python-doc-ja/cpython-doc-catalog.git
-$ cd cpython-doc-catalog
-$ git remote add upstream git@github.com:python/cpython.git
-$ git fetch upstream
-$ git switch -c catalog-3.10 -t upstream/3.10
-$ git commit --allow-empty -m 'Create branch catalog-3.10'
-$ git push --set-upstream origin catalog-3.10
-```
-
-**注意:** Transifex のプロジェクト設定ファイルである `.tx/config` は Continuous Delivery の処理で作成されるので、
-ここでは作業をする必要はありません。
-
 ### 訳文の新バージョン対応
-
-新バージョンの訳文を管理するブランチを作成します。
 
 訳文の履歴の管理は Transifex の責務となるため、
 訳文のブランチは他のブランチと関係を持たない形で作成します。
