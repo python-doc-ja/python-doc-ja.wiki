@@ -270,7 +270,7 @@ $ tx push -s --parallel
 ```
 $ git clone --branch 3.9 git@github.com:python/python-docs-ja.git
 $ cd python-docs-ja
-$ git switch --orphan -c 3.10
+$ git checkout --orphan 3.10  # 新しく 3.10 ブランチを作成
 $ git rm --cached -r *      # ドットファイル以外の全てのファイルをいったん削除
 $ git add scripts README.md # 残すものは個別に追加
 ```
