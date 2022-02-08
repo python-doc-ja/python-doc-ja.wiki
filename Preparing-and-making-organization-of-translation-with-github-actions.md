@@ -10,3 +10,8 @@
 翻訳サービスは引き続き Transifex を利用する。
 CI/CD サービスは [github actions](https://docs.github.com/ja/actions) を利用する。
 
+## ワークフロー概要
+
+### 新バージョンが出たときの対応
+
+### それ以外のときのジョブ
