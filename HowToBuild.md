@@ -23,7 +23,6 @@ Python の pip でドキュメントのビルドに必要なツールをイン�
 
 ```Shell
 $ pip install sphinx
-$ pip install blurb
 $ pip install python-docs-theme
 ```
 
