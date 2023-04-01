@@ -94,3 +94,6 @@ Python 3.11 の .tx/config は既に設定されていますので、CLI のコ�
 cd Doc/locale/ja/LC_MESSAGES/
 tx pull -l ja
 ```
+
+## 自動ビルドに使用されているスクリプト ##
+[python / docsbuild-scripts](https://github.com/python/docsbuild-scripts) は、Python ドキュメントを docs.python.org に自動でビルドするために使われているスクリプトです。
