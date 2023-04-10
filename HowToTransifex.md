@@ -12,7 +12,7 @@
 
 ### ブラウザ上で作業する ###
 
-Transifex にログイン後、Python プロジェクトの [Languages > Japanese](https://www.transifex.com/python-doc/python-newest/language/ja/) を開いて、翻訳したいファイルを探します。ファイル名は、URLのパスの `/` が `--` に置換されたものになります。
+Transifex にログイン後、Python プロジェクトの [Languages > Japanese](https://app.transifex.com/python-doc/python-newest/language/ja/) を開いて、翻訳したいファイルを探します。ファイル名は、URLのパスの `/` が `--` に置換されたものになります。
 
 翻訳したいファイル名をクリックするとダイアログが出るので、 **翻訳** というボタンを押すと、翻訳画面に移動できます。
 
@@ -39,14 +39,14 @@ Transifex にログイン後、Python プロジェクトの [Languages > Japanes
 
 自分の使い慣れたエディタで作業することもできます。
 
-Python プロジェクトの [Languages > Japanese](https://www.transifex.com/python-doc/python-newest/language/ja/)から翻訳したいファイルを選び、 **翻訳用にダウンロード** のリンクを押します。
+Python プロジェクトの [Languages > Japanese](https://app.transifex.com/python-doc/python-newest/language/ja/)から翻訳したいファイルを選び、 **翻訳用にダウンロード** のリンクを押します。
 po ファイルという形式のテキストファイルで、原文の断片とそれに対応する訳文の断片が交互に並びます。
 msgid で始まる行に原文があるので、それに対応する訳文を msgstr で始まる部分に書いていきます。
 Emacs の po-mode のように po ファイル専用の編集ツールもあります。
 
 詳しくは [Wikipedia:gettext](http://ja.wikipedia.org/wiki/Gettext#.E7.BF.BB.E8.A8.B3.E8.80.85) などを参照してください。
 
-翻訳が進んだら再度 Python プロジェクトの [Languages > Japanese](https://www.transifex.com/python-doc/python-newest/language/ja/)から翻訳したファイルを選び、 **ファイルをアップロード** リンクでファイルをアップロードします。
+翻訳が進んだら再度 Python プロジェクトの [Languages > Japanese](https://app.transifex.com/python-doc/python-newest/language/ja/)から翻訳したファイルを選び、 **ファイルをアップロード** リンクでファイルをアップロードします。
 
 ## 翻訳作業に必要な知識 ##
 
