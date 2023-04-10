@@ -4,6 +4,7 @@
   - [[翻訳手順|HowToTransifex]]
   - [[Q&A|QandA]]
   - [[翻訳例|翻訳例]]
+  - [[和訳されたドキュメントはどのようにして読者のもとに届くのか|MakeAccessible]]
 * ビルド方法
   - [[ソースコードからのビルド|HowToBuild]]
   - [[LaTeX を利用した PDF のビルド|LaTeXBuild]]
