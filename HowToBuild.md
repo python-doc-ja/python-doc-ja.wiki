@@ -1,6 +1,6 @@
 # ソースコードからのビルド #
 
-このページでは Python 3.11 のドキュメントをビルドする方法について解説します。別のバージョンでは 3.11 を適宜読み替えて手順を実行してください。
+このページでは Python 3.13 のドキュメントをビルドする方法について解説します。別のバージョンでは 3.13 を適宜読み替えて手順を実行してください。
 
 ## ディレクトリ構成 ##
 
@@ -17,15 +17,6 @@ cpython/                   <- python/cpython をチェックアウトしたも�
    ...
 ```
 
-## Python 環境の準備 ##
-
-Python の pip でドキュメントのビルドに必要なツールをインストールしておきます。
-
-```Shell
-$ pip install sphinx
-$ pip install python-docs-theme
-```
-
 ## ドキュメントのクローン ##
 
 ドキュメントは [Python GitHub organization](https://github.com/python/) で管理されています。
@@ -35,7 +26,7 @@ $ pip install python-docs-theme
 ```Shell
 $ git clone https://github.com/python/cpython
 $ cd cpython
-$ git switch 3.11
+$ git switch 3.13
 ```
 
 次に訳文である python/python-docs-ja のリポジトリをクローンします。
@@ -47,8 +38,25 @@ $ git switch 3.11
 ```Shell
 $ cd Doc
 $ git clone https://github.com/python/python-docs-ja locale/ja/LC_MESSAGES
-$ cd locale/ja/LC_MESSAGES
-$ git switch 3.11
+```
+
+以下の作業は `Doc/` を作業ディレクトリとして行います。
+
+## Unix/macOS で仮想環境を作る ##
+
+Unix では `Doc/Makefile` を使って仮想環境を作ります。
+```Shell
+$ make venv
+$ source venv/bin/activate
+```
+
+## Windows で仮想環境を作る ##
+
+Python の venv モジュールで仮想環境を作る場合は pip で `Doc/requirements.txt` に書いてある依存関係をインストールします。
+```Shell
+$ python -m venv venv
+$ .\venv\Scripts\activate
+$ pip install --upgrade -r requirements.txt
 ```
 
 ## ビルド ##
@@ -59,8 +67,6 @@ $ git switch 3.11
 出力される場所を変更するには、最後の build/html の部分を変えてください。
 
 ```Shell
-## Doc ディレクトリに戻る
-$ cd ../../../
 $ sphinx-build -j4 -D language=ja -D locale_dirs=locale -D gettext_compact=0 -E . build/html
 ```
 
@@ -87,7 +93,7 @@ token = (API トークン)
 
 Transifex 右上のユーザーアイコンから [ユーザー設定](https://www.transifex.com/user/settings/) に進み、[APIトークン](https://www.transifex.com/user/settings/api/) の「トークン生成」をクリックして生成された API トークンを設定ファイルに貼り付けてください。
 
-Python 3.11 の .tx/config は既に設定されていますので、CLI のコマンドを使って .po ファイルをプルできます。
+Python 3.13 の .tx/config は既に設定されていますので、CLI のコマンドを使って .po ファイルをプルできます。
 
 ```Shell
 cd Doc/locale/ja/LC_MESSAGES/
